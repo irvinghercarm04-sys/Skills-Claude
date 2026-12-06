@@ -1,0 +1,17 @@
+{
+  "name": "Cosmic Menús",
+  "short_name": "Cosmic Menús",
+  "description": "Panel de menús digitales de Cosmic Studio",
+  "lang": "es-MX",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#16142b",
+  "theme_color": "#16142b",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

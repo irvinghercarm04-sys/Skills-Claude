@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "cosmicstudio-hostinger/aviso-privacidad.html"
+        ],
+        "createdAt": "2026-12-07T04:43:08.082Z",
+        "reason": "Claude: #FBF3DC is the existing Cosmic Studio site palette (main index.html uses the same cream); the privacy page matches the established brand"
+      }
+    ]
+  }
+}

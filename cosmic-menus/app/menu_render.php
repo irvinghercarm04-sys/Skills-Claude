@@ -20,6 +20,18 @@ function menu_theme(array $b): array
     ];
 }
 
+/** Partículas decorativas. Cada plantilla les da su forma y movimiento con CSS. */
+function fx_html(int $n, string $class): string
+{
+    $r = fn(float $a, float $b) => $a + mt_rand() / mt_getrandmax() * ($b - $a);
+    $out = '<div class="' . $class . '" aria-hidden="true">';
+    for ($i = 0; $i < $n; $i++) {
+        $out .= sprintf('<i style="--x:%.1f%%;--y:%.1f%%;--d:%.1fs;--t:%.1fs;--w:-%.1fs;--s:%.2f;--dx:%dpx"></i>',
+            $r(0, 100), $r(4, 94), $r(7, 14), $r(2.6, 5.5), $r(0, 14), $r(0.6, 1.4), (int)$r(-50, 50));
+    }
+    return $out . '</div>';
+}
+
 function papel_picado_svg(): string
 {
     $colors = ['#ff4f9a', '#ffc93c', '#2ec4b6', '#3a86ff', '#ff7a00'];
@@ -54,7 +66,7 @@ a{color:inherit}
 .hero.has-cover{color:#fff;background:#222}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero.has-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.66))}
-.hero-in{max-width:640px;margin:0 auto;animation:rise .7s ease both}
+.hero-in{position:relative;z-index:1;max-width:640px;margin:0 auto;animation:rise .7s ease both}
 .logo{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid #fff;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .hero h1{font-size:clamp(2rem,8.5vw,3rem);overflow-wrap:anywhere}
 .tagline{margin:10px auto 0;max-width:32ch;font-size:1.02rem;opacity:.93}
@@ -90,8 +102,23 @@ footer{max-width:720px;margin:16px auto 0;text-align:center;padding:26px 20px 40
 .lb.open img{transform:none}
 .lb p{color:#fff;margin:14px 0 0;font-weight:600;text-align:center}
 .lb-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1;cursor:pointer}
-.js .item{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
-.js .item.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.logo{animation:pop .8s cubic-bezier(.2,.9,.3,1.35) .15s both}
+@keyframes pop{from{opacity:0;transform:scale(.55)}}
+.badge{position:relative;overflow:hidden}
+.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ---------- Partículas ---------- */
+.fx,.fx-page{pointer-events:none;overflow:hidden}
+.fx{position:absolute;inset:0;z-index:0}
+.fx-page{display:none;position:fixed;inset:0;z-index:0}
+main,footer{position:relative;z-index:1}
+.wave{z-index:2}
+.fx i,.fx-page i{position:absolute;left:var(--x);display:block;opacity:0;will-change:transform,opacity}
+.fx.paused i{animation-play-state:paused}
+.fx i:nth-child(5n+1){--pc:#ff4f9a}.fx i:nth-child(5n+2){--pc:#ffc93c}.fx i:nth-child(5n+3){--pc:#2ec4b6}.fx i:nth-child(5n+4){--pc:#3a86ff}.fx i:nth-child(5n){--pc:#ff7a00}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .notice{position:sticky;top:0;z-index:20;background:#111;color:#fff;text-align:center;font:600 12px/1 system-ui;padding:7px}
 .na{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
@@ -108,6 +135,8 @@ footer{max-width:720px;margin:16px auto 0;text-align:center;padding:26px 20px 40
 .t-taqueria .item h3{font-family:var(--title-font);font-weight:var(--title-weight);font-size:1.4rem;text-transform:uppercase;letter-spacing:.03em}
 .t-taqueria .chip{font-family:var(--title-font);font-weight:var(--title-weight);font-size:1.12rem;letter-spacing:.05em;text-transform:uppercase;border-radius:10px}
 .t-taqueria .price{font-size:1.15rem}
+.t-taqueria .fx i{top:-16px;width:calc(11px*var(--s));height:calc(16px*var(--s));border-radius:2px;background:var(--pc);animation:confetti var(--d) linear var(--w) infinite}
+@keyframes confetti{0%{opacity:0;transform:translate3d(0,0,0) rotate3d(1,1,0,0deg)}8%{opacity:.95}88%{opacity:.95}100%{opacity:0;transform:translate3d(var(--dx),540px,0) rotate3d(1,1,0,900deg)}}
 @keyframes sway{from{transform:skewX(-1.5deg)}to{transform:skewX(1.5deg)}}
 
 /* ---------- Cafetería ---------- */
@@ -119,6 +148,8 @@ footer{max-width:720px;margin:16px auto 0;text-align:center;padding:26px 20px 40
 .t-cafe .chip{border-radius:14px}
 .t-cafe .chip.on{box-shadow:0 4px 12px color-mix(in srgb,var(--primary) 30%,transparent)}
 .t-cafe .ph{border-radius:18px}
+.t-cafe .fx i{bottom:-60px;width:calc(70px*var(--s));height:calc(110px*var(--s));border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent);animation:steam var(--d) ease-in var(--w) infinite}
+@keyframes steam{0%{opacity:0;transform:translate3d(0,0,0) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translate3d(var(--dx),-420px,0) scale(1.7)}}
 
 /* ---------- Mariscos ---------- */
 .t-mariscos{--radius:16px;--card:color-mix(in srgb,var(--bg) 20%,#fff);--shadow:0 6px 18px color-mix(in srgb,var(--primary) 12%,transparent);--card-border:0}
@@ -126,6 +157,12 @@ footer{max-width:720px;margin:16px auto 0;text-align:center;padding:26px 20px 40
 .t-mariscos .wave{display:block;position:absolute;left:0;bottom:-1px;width:100%;height:46px;color:var(--bg)}
 .t-mariscos .cat h2{color:var(--primary);text-decoration:underline wavy color-mix(in srgb,var(--primary) 40%,transparent);text-decoration-thickness:2px;text-underline-offset:8px}
 .t-mariscos .item{border-left:4px solid var(--primary)}
+.t-mariscos .fx i{bottom:-24px;width:calc(16px*var(--s));height:calc(16px*var(--s));border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7),rgba(255,255,255,.08) 62%);animation:bubble var(--d) ease-in var(--w) infinite}
+@keyframes bubble{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:1}50%{transform:translate3d(var(--dx),-230px,0)}90%{opacity:.8}100%{opacity:0;transform:translate3d(0,-460px,0)}}
+.t-mariscos .wave path{transform-box:fill-box}
+.t-mariscos .wave .w1{animation:tide 16s linear infinite}
+.t-mariscos .wave .w2{animation:tide 10s linear infinite}
+@keyframes tide{to{transform:translateX(-50%)}}
 .t-mariscos .chip.on{box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 35%,transparent)}
 
 /* ---------- Elegante ---------- */
@@ -143,13 +180,23 @@ footer{max-width:720px;margin:16px auto 0;text-align:center;padding:26px 20px 40
 .t-elegante .cat h2::after{background:linear-gradient(270deg,transparent,var(--primary))}
 .t-elegante .item{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .t-elegante .item h3{font-family:var(--title-font);font-weight:var(--title-weight);font-size:1.18rem}
+.t-elegante .fx i,.t-elegante .fx-page i{top:var(--y);width:calc(11px*var(--s));height:calc(11px*var(--s));background:var(--primary);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle var(--t) ease-in-out var(--w) infinite}
+.t-elegante .fx-page{display:block}
+.t-elegante .fx-page i{width:calc(7px*var(--s));height:calc(7px*var(--s))}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.2) rotate(0)}50%{opacity:.95;transform:translateY(-14px) scale(1) rotate(90deg)}}
+.t-elegante .cat h2::before,.t-elegante .cat h2::after{transition:transform 1s cubic-bezier(.2,.8,.2,1) .2s}
+.js .t-elegante .cat h2.rv::before{transform:scaleX(0);transform-origin:right}
+.js .t-elegante .cat h2.rv::after{transform:scaleX(0);transform-origin:left}
+.js .t-elegante .cat h2.rv.in::before,.js .t-elegante .cat h2.rv.in::after{transform:none}
+.t-elegante .badge::after{background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--primary) 55%,transparent) 50%,transparent 70%)}
 .t-elegante .badge{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
 
 @media (min-width:760px){.hero{padding-top:64px;padding-bottom:52px}.t-taqueria .hero{padding-top:90px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .item{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
+  .fx,.fx-page{display:none!important}
 }
 CSS;
 }
@@ -159,10 +206,12 @@ function menu_js(): string
     return <<<'JS'
 (function(){
 var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var items=[].slice.call(d.querySelectorAll('.item'));
+var items=[].slice.call(d.querySelectorAll('.rv'));
 if('IntersectionObserver' in window&&!reduce){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.transitionDelay=Math.min(k++*70,350)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
   items.forEach(function(el){io.observe(el);});
+  var hero=d.querySelector('.hero'),fx=d.querySelector('.fx');
+  if(hero&&fx)new IntersectionObserver(function(es){fx.classList.toggle('paused',!es[0].isIntersecting);}).observe(hero);
 }else{items.forEach(function(el){el.classList.add('in');});}
 var nav=d.querySelector('.cats'),strip=d.querySelector('.cats-in'),chips=[].slice.call(d.querySelectorAll('.chip')),secs=chips.map(function(c){return d.getElementById(c.getAttribute('href').slice(1));});
 var cur=-1,ticking=false;
@@ -193,7 +242,7 @@ function preview_js(): string
     $map = json_encode($fonts, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     return <<<JS
 (function(){var F=$map,b=document.body,r=document.documentElement;
-[].forEach.call(document.querySelectorAll('.item'),function(el){el.classList.add('in');});
+[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});
 function on(h){h=h.replace('#','');var l=[0,2,4].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);});var L=.2126*l[0]+.7152*l[1]+.0722*l[2];return 1.05/(L+.05)>=(L+.05)/.05?'#ffffff':'#111111';}
 window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var m=e.data;if(!m||m.type!=='cosmic-preview')return;
  if(m.template){b.className=b.className.replace(/\\bt-[a-z]+\\b/,'t-'+m.template);}
@@ -248,25 +297,27 @@ function render_menu(array $b, array $cats, bool $preview = false): void
 <?php if ($preview): ?><div class="notice">Vista previa<?= empty($b['active']) ? ' · negocio desactivado' : '' ?></div><?php endif; ?>
 <header class="hero<?= $cover ? ' has-cover' : '' ?>">
   <?php if ($cover): ?><img class="hero-bg" src="<?= e($cover) ?>" alt="" fetchpriority="high" decoding="async"><?php endif; ?>
+  <?= fx_html(18, 'fx') ?>
   <div class="hero-in">
     <?php if ($b['logo']): ?><img class="logo" src="<?= e(upload_url($b['logo'])) ?>" alt="Logo de <?= e($name) ?>" width="96" height="96"><?php endif; ?>
     <h1><?= e($name) ?></h1>
     <p class="tagline"<?= $b['tagline'] ? '' : ' hidden' ?>><?= e($b['tagline']) ?></p>
   </div>
-  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" opacity=".45" d="M0 38C240 78 480 0 720 30s480 34 720 6v44H0z"/><path fill="currentColor" d="M0 58c300-34 520 22 760-6s460 18 680-4v32H0z"/></svg>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="w1" fill="currentColor" opacity=".45" d="M0 40C480 80 960 0 1440 40S2400 0 2880 40V80H0z"/><path class="w2" fill="currentColor" d="M0 56C480 26 960 80 1440 56S2400 80 2880 56V80H0z"/></svg>
 </header>
 <?php if ($cats): ?>
 <nav class="cats" aria-label="Categorías"><div class="cats-in">
 <?php foreach ($cats as $c): ?>  <a class="chip" href="#c<?= (int)$c['id'] ?>"><?= e($c['name']) ?></a>
 <?php endforeach; ?></div></nav>
 <?php endif; ?>
+<?= fx_html(14, 'fx-page') ?>
 <main>
 <?php if (!$cats): ?><p class="empty">Muy pronto verás aquí nuestro menú.</p><?php endif; ?>
 <?php foreach ($cats as $c): ?>
 <section class="cat" id="c<?= (int)$c['id'] ?>">
-  <h2><?= e($c['name']) ?></h2>
+  <h2 class="rv"><?= e($c['name']) ?></h2>
 <?php foreach ($c['items'] as $it): ?>
-  <article class="item">
+  <article class="item rv">
     <div class="item-txt">
       <?php if ($it['featured']): ?><span class="badge">★ Recomendado</span><?php endif; ?>
       <h3><?= e($it['name']) ?></h3>

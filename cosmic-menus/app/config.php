@@ -14,12 +14,12 @@ define('DB_USER', 'u000000000_cosmic');     // usuario completo de la base
 define('DB_PASS', 'PON_AQUI_LA_CONTRASENA'); // contraseña de la base
 
 // Direcciones (sin diagonal / al final)
-define('MENU_URL',  'https://menu.cosmicstudio.mx');
-define('ADMIN_URL', 'https://admin.cosmicstudio.mx');
+define('MENU_URL',  'https://menu.cosmicstudiomx.com');
+define('ADMIN_URL', 'https://admin.cosmicstudiomx.com');
 
 // Tu marca (aparece al pie de cada menú)
 define('BRAND_NAME', 'Cosmic Studio');
-define('BRAND_URL',  'https://cosmicstudio.mx');
+define('BRAND_URL',  'https://cosmicstudiomx.com');
 
 /* ---- Normalmente no necesitas cambiar nada de aquí para abajo ---- */
 define('UPLOADS_DIR', __DIR__ . '/../menu/uploads');      // dónde se guardan las fotos

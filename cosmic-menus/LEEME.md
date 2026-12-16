@@ -2,8 +2,8 @@
 
 Menús digitales con QR para los restaurantes de **Cosmic Studio**.
 
-- **Menú público:** `https://menu.cosmicstudio.mx/nombre-del-negocio`. El comensal escanea el QR y lo abre sin descargar nada.
-- **Panel (solo tú):** `https://admin.cosmicstudio.mx`. Ahí creas negocios, editas menús, eliges el diseño y descargas el QR. Lo puedes instalar en tu celular como si fuera una app.
+- **Menú público:** `https://menu.cosmicstudiomx.com/nombre-del-negocio`. El comensal escanea el QR y lo abre sin descargar nada.
+- **Panel (solo tú):** `https://admin.cosmicstudiomx.com`. Ahí creas negocios, editas menús, eliges el diseño y descargas el QR. Lo puedes instalar en tu celular como si fuera una app.
 
 Esta guía está pensada para hacerlo **todo desde el celular**, con Chrome (Android) o Safari (iPhone).
 
@@ -12,7 +12,7 @@ Esta guía está pensada para hacerlo **todo desde el celular**, con Chrome (And
 ## Índice
 
 1. [Qué necesitas](#1-qué-necesitas)
-2. [Comprar el dominio cosmicstudio.mx](#2-comprar-el-dominio-cosmicstudiomx)
+2. [Tu dominio cosmicstudiomx.com](#2-tu-dominio-cosmicstudiomxcom)
 3. [Bajar el .zip a tu celular](#3-bajar-el-zip-a-tu-celular)
 4. [Subir y descomprimir el .zip en Hostinger](#4-subir-y-descomprimir-el-zip-en-hostinger)
 5. [Crear los subdominios menu y admin](#5-crear-los-subdominios-menu-y-admin)
@@ -40,27 +40,11 @@ Esta guía está pensada para hacerlo **todo desde el celular**, con Chrome (And
 
 ---
 
-## 2. Comprar el dominio cosmicstudio.mx
+## 2. Tu dominio cosmicstudiomx.com
 
-### Opción A: comprarlo en Hostinger (lo más fácil)
+Ya lo tienes en Hostinger con tu página de presentación, así que **no necesitas comprar nada**. Los subdominios `menu` y `admin` se crean "colgando" de él y **no tocan tu página principal**.
 
-1. Entra a **hpanel.hostinger.com** e inicia sesión.
-2. Toca el menú **☰** y luego **Dominios → Obtener un nuevo dominio**.
-3. Escribe `cosmicstudio.mx` y toca **Buscar**.
-4. Si sale disponible, agrégalo al carrito y paga.
-5. Conecta el dominio a tu plan: en **Sitios web → Agregar sitio web** (o **Crear o migrar un sitio web**), elige **usar un dominio que ya tengo** y escribe `cosmicstudio.mx`. Si te ofrece instalar WordPress o un creador de sitios, **sáltate ese paso** (busca "Omitir" o "Empezar con un sitio vacío").
-
-### Opción B: si Hostinger no vende el `.mx`
-
-1. Cómpralo en un registrador mexicano, por ejemplo **akky.mx** (el oficial de los .mx).
-2. En el panel de ese registrador, busca **Servidores DNS** o **Nameservers** y cámbialos por los de Hostinger:
-   - `ns1.dns-parking.com`
-   - `ns2.dns-parking.com`
-
-   (Confírmalos en hPanel: **Dominios → tu dominio → DNS / Nameservers**.)
-3. Regresa a Hostinger y haz el paso 5 de la opción A (**Agregar sitio web** con un dominio que ya tienes).
-
-⏳ Un dominio nuevo puede tardar de unos minutos a 24 horas en empezar a funcionar. Mientras tanto puedes seguir con los pasos 3 a 8.
+> ✅ **Ya instalado (diciembre 2026):** los subdominios, la base de datos `u405262977_menus`, los archivos y `app/config.php` ya están listos en tu Hostinger. Solo falta el paso 10 (crear tu usuario). Los pasos 3 a 9 quedan como referencia por si algún día tienes que reinstalar.
 
 ---
 
@@ -75,7 +59,7 @@ Esta guía está pensada para hacerlo **todo desde el celular**, con Chrome (And
 
 ## 4. Subir y descomprimir el .zip en Hostinger
 
-1. En hPanel ve a **Sitios web → cosmicstudio.mx → Administrar** (o **Panel**).
+1. En hPanel ve a **Sitios web → cosmicstudiomx.com → Administrar** (o **Panel**).
 2. Busca **Archivos → Administrador de archivos** y ábrelo.
 3. Entra a la carpeta **`public_html`** (tócala dos veces).
 4. Toca el botón de **subir** (una flecha hacia arriba ⬆ o "Upload") → **Archivo** y elige `cosmic-menus-hostinger.zip` de tus descargas.
@@ -86,8 +70,8 @@ Esta guía está pensada para hacerlo **todo desde el celular**, con Chrome (And
 public_html/
 └── cosmic-menus/
     ├── app/      ← código y configuración (bloqueada, nadie la puede abrir desde internet)
-    ├── menu/     ← será menu.cosmicstudio.mx
-    ├── admin/    ← será admin.cosmicstudio.mx
+    ├── menu/     ← será menu.cosmicstudiomx.com
+    ├── admin/    ← será admin.cosmicstudiomx.com
     └── LEEME.md
 ```
 
@@ -114,8 +98,8 @@ Al final debes ver en la lista:
 
 | Subdominio | Carpeta |
 |---|---|
-| menu.cosmicstudio.mx | public_html/cosmic-menus/menu |
-| admin.cosmicstudio.mx | public_html/cosmic-menus/admin |
+| menu.cosmicstudiomx.com | public_html/cosmic-menus/menu |
+| admin.cosmicstudiomx.com | public_html/cosmic-menus/admin |
 
 ⚠️ La carpeta debe ser exacta. Si te equivocaste, borra el subdominio y vuelve a crearlo (tus archivos no se borran).
 
@@ -154,10 +138,10 @@ define('DB_PASS', 'LaContraseñaQueCreaste'); // ← la contraseña de la base
 ```php
 define('DB_DRIVER', 'mysql');
 define('DB_HOST', 'localhost');
-define('MENU_URL',  'https://menu.cosmicstudio.mx');
-define('ADMIN_URL', 'https://admin.cosmicstudio.mx');
+define('MENU_URL',  'https://menu.cosmicstudiomx.com');
+define('ADMIN_URL', 'https://admin.cosmicstudiomx.com');
 define('BRAND_NAME', 'Cosmic Studio');
-define('BRAND_URL',  'https://cosmicstudio.mx');
+define('BRAND_URL',  'https://cosmicstudiomx.com');
 ```
 
 5. Toca **Guardar** (ícono de disquete 💾 o "Save").
@@ -179,7 +163,7 @@ define('BRAND_URL',  'https://cosmicstudio.mx');
 El SSL hace que el sitio abra con `https://` y que tu contraseña viaje cifrada. **El sistema solo funciona con https**: si lo abres sin SSL, te va a dar error.
 
 1. En hPanel busca **Seguridad → SSL**.
-2. Revisa que **cosmicstudio.mx**, **menu.cosmicstudio.mx** y **admin.cosmicstudio.mx** digan **Activo**.
+2. Revisa que **cosmicstudiomx.com**, **menu.cosmicstudiomx.com** y **admin.cosmicstudiomx.com** digan **Activo**.
 3. Si alguno no lo dice, tócalo y elige **Instalar SSL** (el gratuito).
 4. Puede tardar desde unos minutos hasta algunas horas, sobre todo si el dominio es nuevo. Espera a que diga **Activo**.
 
@@ -187,7 +171,7 @@ El SSL hace que el sitio abra con `https://` y que tu contraseña viaje cifrada.
 
 ## 10. Abrir install.php y crear tu usuario
 
-1. En el celular abre: **https://admin.cosmicstudio.mx/install.php**
+1. En el celular abre: **https://admin.cosmicstudiomx.com/install.php**
 2. Escribe tu **usuario** (por ejemplo `cosmic`) y una **contraseña** de al menos 8 caracteres. Repítela.
 3. Toca **Instalar y entrar**.
 
@@ -199,8 +183,8 @@ El SSL hace que el sitio abra con `https://` y que tu contraseña viaje cifrada.
 
 ## 11. Instalar el panel como app en tu celular
 
-- **Android (Chrome):** abre `https://admin.cosmicstudio.mx`, toca **⋮** y luego **Agregar a la pantalla principal** o **Instalar app**.
-- **iPhone (Safari):** abre `https://admin.cosmicstudio.mx`, toca el botón **Compartir** (cuadrito con flecha) y luego **Agregar a inicio**.
+- **Android (Chrome):** abre `https://admin.cosmicstudiomx.com`, toca **⋮** y luego **Agregar a la pantalla principal** o **Instalar app**.
+- **iPhone (Safari):** abre `https://admin.cosmicstudiomx.com`, toca el botón **Compartir** (cuadrito con flecha) y luego **Agregar a inicio**.
 
 Te aparece el ícono del planeta 🪐 "Cosmic Menús". La sesión se mantiene abierta 30 días.
 
@@ -250,10 +234,10 @@ Abre el negocio y apaga **Menú activo** en **Datos y diseño**. El QR mostrará
 | **"No me pude conectar a la base de datos"** | Revisa `app/config.php` (paso 7): nombre, usuario y contraseña completos. |
 | **Error 500** o página en blanco | Casi siempre se borró una comilla o un `;` en `config.php`. Revisa las líneas que editaste. También confirma que usas PHP 8.2 o más nuevo (paso 8). |
 | **"Demasiadas redirecciones"** o el sitio no abre | El SSL todavía no está activo (paso 9). Espera a que diga Activo. |
-| `menu.cosmicstudio.mx/negocio` dice **404** de Hostinger | El subdominio `menu` no apunta a `public_html/cosmic-menus/menu` (paso 5), o falta el archivo `menu/.htaccess` (activa "mostrar archivos ocultos" para verlo). |
+| `menu.cosmicstudiomx.com/negocio` dice **404** de Hostinger | El subdominio `menu` no apunta a `public_html/cosmic-menus/menu` (paso 5), o falta el archivo `menu/.htaccess` (activa "mostrar archivos ocultos" para verlo). |
 | La foto no se sube | Usa JPG, PNG o WEBP. Las fotos de iPhone se convierten solas a JPG al subirlas desde Safari. Si pesa más de 15 MB, mándatela por WhatsApp a ti mismo (eso la hace ligera) y súbela de nuevo. |
 | **"La página estaba abierta desde hace mucho"** | Es una protección de seguridad. Recarga la página y vuelve a guardar. |
-| **Olvidé mi contraseña** | En hPanel → **Bases de datos → phpMyAdmin**, abre tu base, entra a la tabla `users` y borra tu usuario. Luego abre otra vez `https://admin.cosmicstudio.mx/install.php` y crea uno nuevo. **Tus negocios no se pierden.** |
+| **Olvidé mi contraseña** | En hPanel → **Bases de datos → phpMyAdmin**, abre tu base, entra a la tabla `users` y borra tu usuario. Luego abre otra vez `https://admin.cosmicstudiomx.com/install.php` y crea uno nuevo. **Tus negocios no se pierden.** |
 | "Demasiados intentos" al entrar | Espera 5 minutos. |
 
 **Respaldos:** Hostinger hace copias automáticas (**Archivos → Copias de seguridad**). Ahí puedes restaurar la base de datos y los archivos si algo se borra por error.
@@ -265,8 +249,8 @@ Abre el negocio y apaga **Menú activo** en **Datos y diseño**. El QR mostrará
 - **PHP 8 + PDO + MySQL**, sin frameworks, sin Composer y sin compilar nada: subes los archivos y funciona.
 - **Carpetas:**
   - `app/` tiene el código compartido y `config.php`. Está bloqueada con `.htaccess` (`Require all denied`).
-  - `menu/` es la raíz de `menu.cosmicstudio.mx`. Su `.htaccess` convierte `/negocio` en `index.php?n=negocio`, y `menu/uploads/` guarda las fotos.
-  - `admin/` es la raíz de `admin.cosmicstudio.mx`: el panel, la PWA (`manifest.webmanifest` y `sw.js`) y los íconos.
+  - `menu/` es la raíz de `menu.cosmicstudiomx.com`. Su `.htaccess` convierte `/negocio` en `index.php?n=negocio`, y `menu/uploads/` guarda las fotos.
+  - `admin/` es la raíz de `admin.cosmicstudiomx.com`: el panel, la PWA (`manifest.webmanifest` y `sw.js`) y los íconos.
 - **Base de datos:** las tablas `users`, `businesses`, `categories` e `items`. Si borras un negocio, se borran también sus categorías y platillos (borrado en cascada).
 - **Fotos:**
   - Se valida que sean imágenes y se enderezan según el dato EXIF (las fotos de celular).

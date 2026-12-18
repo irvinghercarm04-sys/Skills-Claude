@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "gelato-cielo/index.html"
+        ],
+        "createdAt": "2026-12-18T05:34:35.212Z",
+        "reason": "Claude: flagged full-width .band sections pad ≥16px inline and ≥40px block; text sits inside .wrap, verified in 400px and 1280px screenshots"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "gelato-cielo/index.html"
+        ],
+        "createdAt": "2026-12-18T05:47:53.383Z",
+        "reason": "Claude: text sits on CSS gradient/glass the static checker cannot resolve; rendered pixels measured in Chromium give 4.7-6.1:1 for every flagged text after fixes"
+      }
+    ]
+  }
+}

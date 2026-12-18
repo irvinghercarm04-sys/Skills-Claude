@@ -330,6 +330,79 @@ section { position: relative; }
 .js .hero [data-hero] { opacity: 0; }
 
 /* ---------- responsive ---------- */
+
+/* ================= fondos ================= */
+:root {
+  --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='48' viewBox='0 0 260 48'%3E%3Cpath d='M0 0H260V10Q247.5 19 235 10T210 10T185 10T160 10T135 10T110 10T85 10T60 10T35 10T10 10Q5 14 0 10Z'/%3E%3Crect x='22' y='2' width='13' height='32' rx='6.5'/%3E%3Crect x='74' y='2' width='9' height='19' rx='4.5'/%3E%3Crect x='131' y='2' width='15' height='44' rx='7.5'/%3E%3Crect x='190' y='2' width='10' height='26' rx='5'/%3E%3Crect x='236' y='2' width='8' height='15' rx='4'/%3E%3C/svg%3E");
+  --talavera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%231D5A82' stroke-width='2.2'%3E%3Cpath d='M56 22Q70 40 56 56Q42 40 56 22ZM56 90Q70 72 56 56Q42 72 56 90ZM22 56Q40 42 56 56Q40 70 22 56ZM90 56Q72 42 56 56Q72 70 90 56Z'/%3E%3Ccircle cx='56' cy='56' r='26'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='112' cy='0' r='22'/%3E%3Ccircle cx='0' cy='112' r='22'/%3E%3Ccircle cx='112' cy='112' r='22'/%3E%3Cpath d='M0 56H8M104 56H112M56 0V8M56 104V112'/%3E%3C/g%3E%3Cg fill='%231D5A82'%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='112' cy='0' r='8'/%3E%3Ccircle cx='0' cy='112' r='8'/%3E%3Ccircle cx='112' cy='112' r='8'/%3E%3Ccircle cx='56' cy='14' r='2.5'/%3E%3Ccircle cx='56' cy='98' r='2.5'/%3E%3Ccircle cx='14' cy='56' r='2.5'/%3E%3Ccircle cx='98' cy='56' r='2.5'/%3E%3C/g%3E%3Cg fill='%23F7A833'%3E%3Ccircle cx='38' cy='38' r='3'/%3E%3Ccircle cx='74' cy='38' r='3'/%3E%3Ccircle cx='38' cy='74' r='3'/%3E%3Ccircle cx='74' cy='74' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --sprinkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Crect x='66' y='83' width='16' height='5' rx='2.5' fill='%23F294A8' transform='rotate(26 112 70)'/%3E%3Crect x='128' y='45' width='16' height='5' rx='2.5' fill='%23B9C98C' transform='rotate(23 28 22)'/%3E%3Crect x='108' y='146' width='16' height='5' rx='2.5' fill='%23F7A833' transform='rotate(74 122 117)'/%3E%3Crect x='21' y='62' width='16' height='5' rx='2.5' fill='%237CC3E8' transform='rotate(133 88 66)'/%3E%3Crect x='76' y='50' width='16' height='5' rx='2.5' fill='%235A3224' transform='rotate(27 53 47)'/%3E%3Crect x='12' y='72' width='16' height='5' rx='2.5' fill='%23F294A8' transform='rotate(69 44 41)'/%3E%3Crect x='85' y='80' width='16' height='5' rx='2.5' fill='%237CC3E8' transform='rotate(160 131 113)'/%3E%3Crect x='101' y='28' width='16' height='5' rx='2.5' fill='%23B9C98C' transform='rotate(155 63 105)'/%3E%3Crect x='105' y='135' width='16' height='5' rx='2.5' fill='%23F7A833' transform='rotate(63 42 51)'/%3E%3Crect x='127' y='77' width='16' height='5' rx='2.5' fill='%23F294A8' transform='rotate(22 140 139)'/%3E%3Crect x='146' y='82' width='16' height='5' rx='2.5' fill='%235A3224' transform='rotate(1 136 57)'/%3E%3Crect x='85' y='136' width='16' height='5' rx='2.5' fill='%237CC3E8' transform='rotate(49 72 74)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='170' viewBox='0 0 420 170'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='120' cy='100' r='58'/%3E%3Ccircle cx='200' cy='72' r='70'/%3E%3Ccircle cx='285' cy='98' r='54'/%3E%3Ccircle cx='345' cy='120' r='36'/%3E%3Ccircle cx='70' cy='128' r='36'/%3E%3Crect x='60' y='112' width='300' height='58' rx='29'/%3E%3C/g%3E%3C/svg%3E");
+  --leaves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23557A2A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 120C40 80 70 40 110 30C120 75 100 110 60 120ZM60 120L105 38M75 92L92 80M68 106L84 97'/%3E%3Cpath d='M230 250C250 215 235 180 200 165C185 205 195 235 230 250ZM230 250L202 172M218 222L204 214M224 238L210 230'/%3E%3Cpath d='M210 70C230 60 250 70 255 90C235 100 215 92 210 70ZM210 70L252 90'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* grano de papel muy fino en toda la página */
+body::after { content: ""; position: fixed; inset: 0; z-index: 45; pointer-events: none; background: var(--grain); opacity: .22; mix-blend-mode: multiply; }
+
+/* escurridos de helado entre secciones */
+.drips { position: relative; z-index: 2; }
+.drips::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 48px; background: var(--drip-c);
+  -webkit-mask: var(--drip) repeat-x var(--drip-x, 0) 0 / 260px 48px; mask: var(--drip) repeat-x var(--drip-x, 0) 0 / 260px 48px; pointer-events: none; }
+.marquee.drips { --drip-c: var(--ink); --drip-x: 40px; overflow-x: clip; overflow-y: visible; z-index: 8; }
+.builder.drips { --drip-c: #FFFDF8; --drip-x: 120px; z-index: 7; }
+.menu.drips { --drip-c: #FCEFE6; --drip-x: 200px; z-index: 6; }
+.ingredients.drips { --drip-c: #E6F1D9; --drip-x: 70px; z-index: 5; }
+.process.drips { --drip-c: #FBF1E2; --drip-x: 160px; z-index: 4; }
+.visit.drips { --drip-c: #BFDDF0; --drip-x: 20px; z-index: 3; }
+
+/* héroe: sol, nubes esponjosas y bruma */
+.hero { background:
+  radial-gradient(60% 55% at 82% 8%, rgba(255,236,200,.85), rgba(255,236,200,0) 60%),
+  radial-gradient(70% 60% at 10% 100%, rgba(242,148,168,.28), rgba(242,148,168,0) 60%),
+  linear-gradient(180deg, #A9D6F0 0%, #CDE8F7 42%, #EEF6F8 78%, var(--cream) 100%); }
+.cloud { filter: drop-shadow(0 18px 24px rgba(43,111,156,.12)); border-radius: 0; background: var(--cloud) no-repeat center / contain; opacity: .95; }
+.c1 { width: 340px; height: 138px; top: 5%; left: -9%; opacity: .85; }
+.c2 { width: 260px; height: 105px; top: 6%; right: 30%; opacity: .8; }
+.c3 { width: 460px; height: 186px; bottom: 9%; left: 26%; opacity: .7; filter: blur(2px); }
+
+/* selector: chispas de colores y manchas pastel */
+.builder { background:
+  radial-gradient(40% 50% at 0% 10%, rgba(185,201,140,.30), transparent 70%),
+  radial-gradient(35% 45% at 100% 0%, rgba(242,148,168,.25), transparent 70%),
+  radial-gradient(40% 35% at 60% 65%, rgba(247,168,51,.10), transparent 70%),
+  #FFFDF8; }
+.builder::before { content: ""; position: absolute; inset: 0; background: var(--sprinkles); opacity: .5;
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.35) 45%, transparent 85%); mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.35) 45%, transparent 85%); pointer-events: none; }
+
+/* menú: azulejo de talavera poblana */
+.menu { background: linear-gradient(180deg, #FFF6EC, #FCEFE6); }
+.menu::before { content: ""; position: absolute; inset: 0; background: var(--talavera) 0 0 / 112px 112px; opacity: .13;
+  -webkit-mask: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 75%); mask: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 75%); pointer-events: none; }
+
+/* ingredientes: verde con hojas de albahaca */
+.ingredients { background:
+  radial-gradient(55% 60% at 100% 0%, rgba(255,255,255,.7), transparent 70%),
+  linear-gradient(180deg, #EEF6E4, #E6F1D9); }
+.ingredients::before { content: ""; position: absolute; inset: 0; background: var(--leaves) 0 0 / 300px 300px; opacity: .14; pointer-events: none; }
+
+/* taller: retícula de galleta waffle */
+.process { background: radial-gradient(60% 70% at 0% 50%, rgba(216,154,82,.16), transparent 70%), #FBF1E2; }
+.process::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(45deg, rgba(168,104,44,.13) 0 2px, transparent 2px 46px), repeating-linear-gradient(-45deg, rgba(168,104,44,.13) 0 2px, transparent 2px 46px);
+  -webkit-mask: linear-gradient(90deg, #000, rgba(0,0,0,.15) 55%, transparent); mask: linear-gradient(90deg, #000, rgba(0,0,0,.15) 55%, transparent); }
+
+/* visita: cielo de tarde con nubes */
+.visit { background:
+  radial-gradient(50% 60% at 90% 10%, rgba(255,226,196,.75), transparent 70%),
+  linear-gradient(180deg, #CFE8F6, #BFDDF0); overflow-x: clip; }
+.visit::before { content: ""; position: absolute; pointer-events: none; background: var(--cloud) no-repeat center / contain; filter: drop-shadow(0 14px 20px rgba(43,111,156,.12)); }
+.visit::before { width: 340px; height: 138px; right: -70px; bottom: 5%; opacity: .9; }
+
+/* pie: chocolate con brillo */
+.footer { background: radial-gradient(60% 80% at 80% 0%, rgba(242,148,168,.12), transparent 60%), radial-gradient(50% 70% at 0% 100%, rgba(124,195,232,.10), transparent 60%), var(--ink); padding-top: 110px; }
+
+/* el contenido siempre encima de las texturas */
+.builder > .wrap, .menu > .wrap, .ingredients > .wrap, .process > .wrap, .visit > .wrap { position: relative; z-index: 1; }
+
 @media (max-width: 1080px) {
   .nav__links { display: none; }
   .flavors { grid-template-columns: repeat(2, 1fr); }
@@ -337,6 +410,7 @@ section { position: relative; }
   .cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 860px) {
+  .visit::before { display: none; }
   .hero { padding-top: 92px; }
   .hero__grid { grid-template-columns: 1fr; gap: 0; }
   .hero__stage { height: 46svh; min-height: 320px; order: -1; margin: -10px 0 4px; }

@@ -5,10 +5,17 @@
         "source": "github",
         "repo": "oso95/scroll-world"
       }
+    },
+    "flow-image-gen": {
+      "source": {
+        "source": "github",
+        "repo": "jonjoncheese/claude-image-gen"
+      }
     }
   },
   "enabledPlugins": {
-    "scroll-world@scroll-world": true
+    "scroll-world@scroll-world": true,
+    "flow-image-gen@flow-image-gen": true
   },
   "hooks": {
     "SessionStart": [

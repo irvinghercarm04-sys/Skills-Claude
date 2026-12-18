@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-18T06:48:40.306Z",
         "reason": "Claude triage: full-bleed section bands inset their text through the centred .wrap container with 20-56px gutters; marquee is decorative aria-hidden running text meant to bleed"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "gelato-cielo/index.html"
+        ],
+        "createdAt": "2026-12-18T06:55:58.171Z",
+        "reason": "Claude triage: bisected to the builder panel, where the only inner boxed div is the Cono/Vaso segmented control floating over the 3D canvas; it is a control, not a card"
       }
     ]
   }

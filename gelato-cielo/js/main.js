@@ -6,7 +6,6 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PRICES = { 1: 55, 2: 85, 3: 110 };
-const WA = document.body.dataset.wa;
 const money = (n) => n.toLocaleString('es-MX');
 
 gsap.registerPlugin(ScrollTrigger);
@@ -171,17 +170,13 @@ function renderCart() {
   $('[data-order-empty]').hidden = cart.length > 0;
   $('[data-total]').textContent = money(cart.reduce((a, c) => a + c.price * c.qty, 0));
   $('[data-send-label]').textContent = cart.length ? 'Enviar pedido por WhatsApp' : 'Escribir por WhatsApp';
-  updateLink();
 }
-function updateLink() { $('[data-send]').href = `https://wa.me/${WA}?text=${encodeURIComponent(waMessage())}`; }
 $('[data-order]').addEventListener('click', (e) => {
   const b = e.target.closest('[data-q]'); if (!b) return;
   const c = cart[+b.dataset.q]; c.qty += +b.dataset.d;
   if (c.qty <= 0) cart.splice(+b.dataset.q, 1);
   saveCart();
 });
-$('[data-name]').addEventListener('input', updateLink);
-$$('input[name="entrega"]').forEach((r) => r.addEventListener('change', updateLink));
 $$('[data-add]').forEach((b) => b.addEventListener('click', () => addToCart(JSON.parse(b.dataset.add))));
 saveCart();
 
@@ -195,7 +190,6 @@ function openSheet() {
   sheetOpen = true; lastFocus = document.activeElement;
   sheet.hidden = false; lenis?.stop();
   toastEl.classList.remove('is-on');
-  updateLink();
   if (!reduced) {
     gsap.fromTo('.sheet__scrim', { opacity: 0 }, { opacity: 1, duration: 0.4 });
     gsap.fromTo(panel, mobile() ? { yPercent: 105 } : { xPercent: 105 }, { xPercent: 0, yPercent: 0, duration: 0.7, ease: 'expo.out' });
@@ -214,7 +208,49 @@ function closeSheet() {
 }
 $$('[data-open-order]').forEach((b) => b.addEventListener('click', openSheet));
 $$('[data-close]').forEach((b) => b.addEventListener('click', closeSheet));
+/* ---------- aviso de demostración (no abre WhatsApp) ---------- */
+const demo = $('[data-demo]');
+const demoCard = $('.demo__card');
+let demoOpen = false;
+function openDemo() {
+  demoOpen = true;
+  $('[data-demo-msg]').textContent = waMessage();
+  $('[data-demo-time]').textContent = new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  demo.hidden = false;
+  if (!reduced) {
+    gsap.fromTo('.demo__scrim', { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    gsap.fromTo(demoCard, { y: 40, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' });
+    gsap.fromTo('.chat__bubble', { y: 16, scale: 0.9, opacity: 0, transformOrigin: '100% 0%' }, { y: 0, scale: 1, opacity: 1, duration: 0.55, delay: 0.3, ease: 'back.out(2)' });
+  }
+  setTimeout(() => $('.demo__actions [data-demo-close]').focus(), 50);
+}
+function closeDemo() {
+  if (!demoOpen) return;
+  demoOpen = false;
+  const done = () => { demo.hidden = true; $('[data-send]').focus(); };
+  if (reduced) return done();
+  gsap.to('.demo__scrim', { opacity: 0, duration: 0.25 });
+  gsap.to(demoCard, { y: 30, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: done });
+}
+$('[data-send]').addEventListener('click', openDemo);
+$$('[data-demo-close]').forEach((b) => b.addEventListener('click', closeDemo));
+$('[data-demo-copy]').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(waMessage()); b.textContent = 'Mensaje copiado'; }
+  catch { b.textContent = 'No se pudo copiar'; }
+  setTimeout(() => (b.textContent = 'Copiar mensaje'), 2000);
+});
+
 document.addEventListener('keydown', (e) => {
+  if (demoOpen) {
+    if (e.key === 'Escape') closeDemo();
+    if (e.key === 'Tab') {
+      const f = $$('button', demoCard);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+    }
+    return;
+  }
   if (!sheetOpen) return;
   if (e.key === 'Escape') closeSheet();
   if (e.key === 'Tab') {

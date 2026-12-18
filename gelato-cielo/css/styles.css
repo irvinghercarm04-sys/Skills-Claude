@@ -404,6 +404,27 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 45; pointer-event
 /* el contenido siempre encima de las texturas */
 .builder > .wrap, .menu > .wrap, .ingredients > .wrap, .process > .wrap, .visit > .wrap { position: relative; z-index: 1; }
 
+
+/* ---------- aviso de demostración ---------- */
+.demo { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; }
+.demo[hidden] { display: none; }
+.demo__scrim { position: absolute; inset: 0; background: rgba(42,27,23,.55); backdrop-filter: blur(6px); }
+.demo__card { position: relative; width: min(460px, 100%); max-height: calc(100svh - 32px); overflow: auto; background: var(--paper); border-radius: 26px; padding: 26px 24px 22px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+.demo__card .demo-tab__chip { display: inline-block; background: #FFF1C9; color: var(--ink); }
+.demo__card h2 { font: 600 30px/1.05 var(--display); letter-spacing: -.02em; margin: 14px 0 10px; }
+.demo__card > p { color: var(--ink-2); font-size: 15px; }
+.chat { margin: 18px 0 20px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.chat__head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0F5F45; color: #fff; }
+.chat__head strong { display: block; font-size: 15px; }
+.chat__head small { font-size: 12px; opacity: .8; }
+.chat__avatar { width: 34px; height: 34px; border-radius: 50%; background: #FFF8EE; display: grid; place-items: center; flex: none; }
+.chat__avatar svg { width: 24px; height: 24px; }
+.chat__body { padding: 16px 14px 18px; background: #EFE7DC radial-gradient(rgba(42,27,23,.06) 1px, transparent 1.5px) 0 0 / 14px 14px; display: flex; justify-content: flex-end; }
+.chat__bubble { position: relative; max-width: 88%; background: #D8FDD2; color: #1F2A1F; padding: 9px 12px 20px; border-radius: 12px 2px 12px 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+.chat__bubble time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #4A6347; }
+.demo__actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 640px) { .demo__actions .btn { flex: 1 1 100%; } .demo__card { padding: 22px 18px 18px; } }
+
 @media (max-width: 1080px) {
   .nav__links { display: none; }
   .flavors { grid-template-columns: repeat(2, 1fr); }

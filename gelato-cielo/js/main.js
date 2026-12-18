@@ -69,7 +69,7 @@ const COMBOS = [
   ['stracciatella', 'pistacho', 'chocolate'],
   ['mango', 'coco'],
 ];
-const hero = createGelatoScene(heroCanvas, { floaters: true, distance: 13, pointerTarget: $('.hero') });
+const hero = createGelatoScene(heroCanvas, { floaters: true, distance: 14, pointerTarget: $('.hero') });
 function showCombo(c) {
   hero.setScoops(c);
   $('[data-hero-dots]').innerHTML = c.map((id) => `<i style="--c:${FLAVORS[id].color}"></i>`).join('');
@@ -231,7 +231,7 @@ const builderCanvas = $('#builder3d');
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  builder = createGelatoScene(builderCanvas, { distance: 10, vessel });
+  builder = createGelatoScene(builderCanvas, { distance: 12, vessel });
   builder.setScoops(sel);
 }, { rootMargin: '400px' }).observe(builderCanvas);
 

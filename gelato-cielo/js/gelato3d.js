@@ -1,63 +1,126 @@
 // Gelato Cielo · escena 3D de cono/vaso con bolas de gelato (Three.js)
 import * as THREE from '../vendor/three.module.min.js';
+import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 
 export const FLAVORS = {
-  pistacho:      { name: 'Pistacho tostado',      color: '#B9C98C', sheen: '#E6EFC9', bits: [{ c: '#6E8E36', n: 46, s: 0.06, shape: 'chunk' }] },
-  stracciatella: { name: 'Stracciatella',         color: '#F5EDDF', sheen: '#FFFFFF', bits: [{ c: '#2A1A13', n: 40, s: 0.075, shape: 'shard' }] },
-  chocolate:     { name: 'Chocolate amargo 70%',  color: '#5A3224', sheen: '#8C5A45', bits: [{ c: '#2A160F', n: 26, s: 0.06, shape: 'chunk' }] },
-  fresa:         { name: 'Fresa albahaca',        color: '#F294A8', sheen: '#FFD3DC', bits: [{ c: '#4E7A2E', n: 30, s: 0.035, shape: 'fleck' }, { c: '#C9334F', n: 18, s: 0.05, shape: 'chunk' }] },
-  mango:         { name: 'Mango habanero',        color: '#F7A833', sheen: '#FFE0A3', bits: [{ c: '#D8361E', n: 30, s: 0.035, shape: 'fleck' }] },
-  coco:          { name: 'Coco maracuyá',         color: '#F8F3E8', sheen: '#FFFFFF', bits: [{ c: '#F0B92E', n: 34, s: 0.07, shape: 'shard' }, { c: '#1E1A16', n: 22, s: 0.028, shape: 'seed' }] },
+  pistacho:      { name: 'Pistacho tostado',     color: '#B7C487', vein: '#8FA35A', veinAmt: 0.35, speck: '#6C7F3A', bits: [{ c: '#7E9A3E', c2: '#C9A66B', n: 34, s: 0.07, shape: 'chunk' }] },
+  stracciatella: { name: 'Stracciatella',        color: '#F3ECDD', vein: '#3A2117', veinAmt: 0.9,  speck: '#4A2C1F', bits: [{ c: '#2A1810', n: 30, s: 0.085, shape: 'shard' }] },
+  chocolate:     { name: 'Chocolate amargo 70%', color: '#5B3324', vein: '#3B1E14', veinAmt: 0.5,  speck: '#2A140D', bits: [{ c: '#2A160F', n: 22, s: 0.06, shape: 'chunk' }] },
+  fresa:         { name: 'Fresa albahaca',       color: '#F2A1B0', vein: '#C8324F', veinAmt: 0.85, speck: '#3F6B27', bits: [{ c: '#4E7A2E', n: 22, s: 0.035, shape: 'fleck' }, { c: '#B8203F', n: 12, s: 0.06, shape: 'chunk' }] },
+  mango:         { name: 'Mango habanero',       color: '#F6A43A', vein: '#E0601E', veinAmt: 0.6,  speck: '#C2321A', bits: [{ c: '#C8301B', n: 18, s: 0.03, shape: 'fleck' }] },
+  coco:          { name: 'Coco maracuyá',        color: '#F7F2E6', vein: '#EEB322', veinAmt: 0.95, speck: '#D9CBB0', bits: [{ c: '#1E1A16', n: 26, s: 0.026, shape: 'seed' }, { c: '#F0B92E', n: 10, s: 0.06, shape: 'shard' }] },
 };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- utilidades ---------- */
-function rand(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+/* ---------- ruido 3D (Perlin mejorado) ---------- */
+const P = new Uint8Array(512);
+(() => { const p = [...Array(256).keys()]; let s = 1337; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; })();
+const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+const lerp = (a, b, t) => a + (b - a) * t;
+function grad(h, x, y, z) { const u = (h & 15) < 8 ? x : y, v = (h & 15) < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); }
+function noise(x, y, z) {
+  const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+  x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+  const u = fade(x), v = fade(y), w = fade(z);
+  const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+  return lerp(lerp(lerp(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u), lerp(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v),
+    lerp(lerp(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u), lerp(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+}
+function fbm(x, y, z, o = 4) { let a = 0, f = 1, amp = 0.5; for (let i = 0; i < o; i++) { a += amp * noise(x * f, y * f, z * f); f *= 2.03; amp *= 0.5; } return a; }
+function rand(seed) { let s = Math.floor(seed * 1000) % 233280 + 1; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
 
-function scoopGeometry(seed) {
-  const g = new THREE.SphereGeometry(1, 120, 80);
+/* ---------- texturas compartidas ---------- */
+let grainTex = null;
+function grainTexture() {
+  if (grainTex) return grainTex;
+  const N = 512, c = document.createElement('canvas'); c.width = c.height = N;
+  const x = c.getContext('2d'), img = x.createImageData(N, N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    // cristales finos + poros: lo que hace que el gelato no parezca plástico
+    const v = 0.5 + 0.28 * noise(i / 6, j / 6, 0.5) + 0.16 * noise(i / 2.2, j / 2.2, 3.1) + 0.12 * noise(i / 22, j / 22, 7.7);
+    const pore = noise(i / 3.5, j / 3.5, 9.2) > 0.42 ? -0.35 : 0;
+    const g = Math.max(0, Math.min(255, (v + pore) * 255)), k = (j * N + i) * 4;
+    img.data[k] = img.data[k + 1] = img.data[k + 2] = g; img.data[k + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  grainTex = new THREE.CanvasTexture(c); grainTex.wrapS = grainTex.wrapT = THREE.RepeatWrapping; grainTex.repeat.set(3, 2);
+  return grainTex;
+}
+
+function scoopGeometry(seed, f) {
+  const g = new THREE.SphereGeometry(1, 150, 100);
   const p = g.attributes.position;
+  const col = new Float32Array(p.count * 3);
+  const base = new THREE.Color(f.color), vein = new THREE.Color(f.vein), speck = new THREE.Color(f.speck), c = new THREE.Color();
   const v = new THREE.Vector3();
+  const sx = seed * 3.7, sy = seed * 1.9;
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
     const ang = Math.atan2(v.z, v.x);
-    const n =
-      0.045 * Math.sin(3.1 * v.x + 1.7 * v.y + seed) +
-      0.03 * Math.sin(5.3 * v.y - 2.1 * v.z + seed * 2.1) +
-      0.02 * Math.sin(9.7 * v.z + 4.1 * v.x + seed * 0.7) +
-      0.022 * Math.sin(ang * 3 + v.y * 9 + seed); // surco de la cuchara
-    let r = 1 + n;
+    // forma: bulto general + rizos que deja la cuchara al enrollar la bola
+    const big = fbm(v.x * 1.3 + sx, v.y * 1.3 + sy, v.z * 1.3, 3);
+    const curl = Math.sin(ang * 2 + v.y * 7 + big * 6 + seed) ;
+    const ridge = Math.pow(1 - Math.abs(curl), 6) * 0.06;            // crestas de la cuchara
+    const lumps = fbm(v.x * 3.2 + sx, v.y * 3.2, v.z * 3.2 + sy, 3) * 0.075;   // grumos
+    const crumbs = Math.max(0, noise(v.x * 14 + sx, v.y * 14, v.z * 14)) * 0.018; // bordes rotos
+    let r = 1 + big * 0.12 + ridge + lumps + crumbs;
     let x = v.x * r, y = v.y * r, z = v.z * r;
-    if (y < -0.42) { // falda ondulada donde la bola se apoya
-      const t = (-0.42 - y);
-      y = -0.42 - t * 0.28;
-      const ruffle = 1.1 + 0.06 * Math.sin(ang * 11 + seed) + 0.03 * Math.sin(ang * 23);
-      x *= ruffle; z *= ruffle;
+    let lip = 0;
+    if (y < -0.3) { // labio que se desborda donde la bola se apoya
+      const t = -0.3 - y;
+      const ruffle = 1.05 + 0.05 * Math.sin(ang * 9 + seed + big * 4) + 0.04 * noise(ang * 3, seed, 1);
+      const k = Math.min(1, t / 0.18);
+      x *= 1 + (ruffle - 1) * k; z *= 1 + (ruffle - 1) * k;
+      y = -0.3 - t * 0.5;
+      lip = k;
     }
     p.setXYZ(i, x, y, z);
+    // color: cavidades más oscuras, vetas del sabor, puntitos
+    const cavity = THREE.MathUtils.clamp(0.5 + (lumps + ridge * 0.5) * 4 - lip * 0.25, 0, 1);
+    const shade = 0.72 + 0.34 * cavity + 0.08 * v.y;
+    c.copy(base).multiplyScalar(shade);
+    const vn = fbm(v.x * 2.2 + sy, v.y * 2.2 + seed, v.z * 2.2, 4);
+    const band = Math.pow(1 - Math.min(1, Math.abs(vn) * (f.veinAmt > 0.8 ? 9 : 5)), 3) * f.veinAmt;
+    c.lerp(vein, band);
+    if (noise(v.x * 26 + seed, v.y * 26, v.z * 26) > 0.5) c.lerp(speck, 0.55);
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
   return g;
 }
 
 function waffleTexture() {
   const c = document.createElement('canvas');
-  c.width = c.height = 256;
+  c.width = c.height = 512;
   const x = c.getContext('2d');
-  x.fillStyle = '#D89A52'; x.fillRect(0, 0, 256, 256);
-  x.strokeStyle = '#A8682C'; x.lineWidth = 14;
-  for (let i = -256; i < 512; i += 64) {
-    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 256, 256); x.stroke();
-    x.beginPath(); x.moveTo(i + 256, 0); x.lineTo(i, 256); x.stroke();
+  const gr = x.createLinearGradient(0, 0, 512, 512); gr.addColorStop(0, '#E2A862'); gr.addColorStop(1, '#C98840');
+  x.fillStyle = gr; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = '#9A5A22'; x.lineWidth = 22; x.lineCap = 'round';
+  for (let i = -512; i < 1024; i += 128) {
+    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 512, 512); x.stroke();
+    x.beginPath(); x.moveTo(i + 512, 0); x.lineTo(i, 512); x.stroke();
   }
-  x.strokeStyle = 'rgba(255,220,160,.35)'; x.lineWidth = 3;
-  for (let i = -256; i < 512; i += 64) {
-    x.beginPath(); x.moveTo(i + 6, 0); x.lineTo(i + 262, 256); x.stroke();
-  }
+  x.strokeStyle = 'rgba(255,225,170,.45)'; x.lineWidth = 5;
+  for (let i = -512; i < 1024; i += 128) { x.beginPath(); x.moveTo(i + 9, 0); x.lineTo(i + 521, 512); x.stroke(); }
+  for (let k = 0; k < 2500; k++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '120,60,20' : '255,230,180'},${Math.random() * 0.25})`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
   const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+function waffleBump() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = '#000'; x.lineWidth = 26;
+  for (let i = -512; i < 1024; i += 128) {
+    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 512, 512); x.stroke();
+    x.beginPath(); x.moveTo(i + 512, 0); x.lineTo(i, 512); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
   return t;
 }
 
@@ -83,31 +146,54 @@ function shadowTexture() {
 
 const bitGeo = {
   chunk: new THREE.DodecahedronGeometry(1, 0),
-  shard: new THREE.BoxGeometry(1.6, 0.35, 1),
-  fleck: new THREE.BoxGeometry(1, 0.2, 0.6),
-  seed: new THREE.SphereGeometry(1, 8, 6),
+  shard: new THREE.BoxGeometry(1.7, 0.28, 1.1),
+  fleck: new THREE.BoxGeometry(1, 0.18, 0.6),
+  seed: new THREE.SphereGeometry(1, 10, 8).scale(1, 0.7, 1.3),
 };
 
-function makeScoop(id, seed) {
+function scoopMaterial(f) {
+  const tex = grainTexture();
+  return new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.5, roughnessMap: tex, bumpMap: tex, bumpScale: 1.1,
+    sheen: 0.6, sheenColor: new THREE.Color(f.color).lerp(new THREE.Color('#ffffff'), 0.6), sheenRoughness: 0.5,
+    clearcoat: 0.35, clearcoatRoughness: 0.45, // brillo húmedo de gelato recién servido
+  });
+}
+
+function makeScoop(id, seed, withDrips) {
   const f = FLAVORS[id];
   const group = new THREE.Group();
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: f.color, roughness: 0.68, metalness: 0,
-    sheen: 1, sheenColor: new THREE.Color(f.sheen), sheenRoughness: 0.45,
-    clearcoat: 0.12, clearcoatRoughness: 0.6,
-  });
-  const body = new THREE.Mesh(scoopGeometry(seed), mat);
+  const mat = scoopMaterial(f);
+  const body = new THREE.Mesh(scoopGeometry(seed, f), mat);
+  body.castShadow = body.receiveShadow = true;
   group.add(body);
   const r = rand(seed * 13 + 7);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), pos = new THREE.Vector3();
+  if (withDrips) { // escurridos que bajan por el cono
+    const dmat = mat.clone(); dmat.vertexColors = false; dmat.color = new THREE.Color(f.color).multiplyScalar(0.92);
+    for (let i = 0; i < 4; i++) {
+      const a = r() * Math.PI * 2, len = 0.25 + r() * 0.45;
+      const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.08 + r() * 0.05, len, 6, 14), dmat);
+      d.position.set(Math.cos(a) * 0.98, -0.4 - len / 2, Math.sin(a) * 0.98);
+      d.rotation.set(-Math.sin(a) * 0.32, 0, Math.cos(a) * 0.32);
+      d.castShadow = true;
+      group.add(d);
+    }
+  }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), pos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), nrm = new THREE.Vector3(), spinQ = new THREE.Quaternion();
   f.bits.forEach((b) => {
-    const im = new THREE.InstancedMesh(bitGeo[b.shape], new THREE.MeshStandardMaterial({ color: b.c, roughness: 0.5 }), b.n);
+    const mats = new THREE.MeshPhysicalMaterial({ color: b.c2 ? '#ffffff' : b.c, roughness: b.shape === 'shard' ? 0.3 : 0.6, clearcoat: b.shape === 'shard' ? 0.6 : 0 });
+    const im = new THREE.InstancedMesh(bitGeo[b.shape], mats, b.n);
+    im.castShadow = true;
+    const tint = new THREE.Color();
     for (let i = 0; i < b.n; i++) {
-      const th = r() * Math.PI * 2, ph = Math.acos(1 - r() * 1.25); // casquete superior
-      pos.set(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)).multiplyScalar(1.0);
-      e.set(r() * 6, r() * 6, r() * 6); q.setFromEuler(e);
-      const k = b.s * (0.6 + r() * 0.8); s.set(k, k, k);
+      const th = r() * Math.PI * 2, ph = Math.acos(1 - r() * 1.3);
+      nrm.set(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+      pos.copy(nrm).multiplyScalar(0.99 + r() * 0.04); // medio hundidos en la superficie
+      q.setFromUnitVectors(up, nrm); spinQ.setFromAxisAngle(nrm, r() * 6); q.premultiply(spinQ);
+      if (b.shape === 'shard') q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r() - 0.5, 0, r() - 0.5)));
+      const k = b.s * (0.55 + r() * 0.9); if (b.shape === 'chunk') s.set(k * (1 + r() * 0.6), k * (0.45 + r() * 0.35), k * (0.8 + r() * 0.4)); else s.set(k, k, k);
       m4.compose(pos, q, s); im.setMatrixAt(i, m4);
+      if (b.c2) im.setColorAt(i, tint.set(r() < 0.35 ? b.c2 : b.c));
     }
     group.add(im);
   });
@@ -122,16 +208,24 @@ export function createGelatoScene(canvas, opts = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0.6, opts.distance || 10.5);
 
-  scene.add(new THREE.HemisphereLight('#DDF1FF', '#F3D9B8', 1.6));
-  const key = new THREE.DirectionalLight('#FFF3E0', 2.4); key.position.set(4, 6, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight('#9FD6F5', 1.8); rim.position.set(-5, 3, -4); scene.add(rim);
-  const fill = new THREE.DirectionalLight('#FFD9E2', 0.6); fill.position.set(-3, -2, 4); scene.add(fill);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  scene.add(new THREE.HemisphereLight('#DDF1FF', '#E9C9A3', 0.9));
+  const key = new THREE.DirectionalLight('#FFF1DC', 2.6); key.position.set(3.5, 7, 5);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -5, near: 1, far: 20 });
+  scene.add(key);
+  const rim = new THREE.DirectionalLight('#A9DBF7', 2.2); rim.position.set(-5, 3, -5); scene.add(rim);
+  const fill = new THREE.DirectionalLight('#FFD9E2', 0.5); fill.position.set(-3, -2, 4); scene.add(fill);
 
   const root = new THREE.Group(); scene.add(root);      // inclinación por puntero
   const spin = new THREE.Group(); root.add(spin);        // giro
@@ -140,15 +234,17 @@ export function createGelatoScene(canvas, opts = {}) {
   // contenedores
   const cone = new THREE.Group();
   const coneMesh = new THREE.Mesh(new THREE.ConeGeometry(1.02, 2.9, 64, 1, true),
-    new THREE.MeshStandardMaterial({ map: waffleTexture(), roughness: 0.85, side: THREE.DoubleSide }));
+    new THREE.MeshStandardMaterial({ map: waffleTexture(), bumpMap: waffleBump(), bumpScale: 4, roughness: 0.8, side: THREE.DoubleSide }));
+  coneMesh.receiveShadow = true; coneMesh.castShadow = true;
   coneMesh.rotation.x = Math.PI; coneMesh.position.y = -1.45; cone.add(coneMesh);
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.09, 16, 64), new THREE.MeshStandardMaterial({ color: '#C98944', roughness: 0.8 }));
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.11, 20, 96), new THREE.MeshStandardMaterial({ map: waffleTexture(), bumpMap: waffleBump(), bumpScale: 2, color: '#E0B070', roughness: 0.75 }));
+  lip.receiveShadow = true;
   lip.rotation.x = Math.PI / 2; cone.add(lip);
 
   const cup = new THREE.Group();
   const cupMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 0.95, 1.5, 64, 1, true),
     new THREE.MeshStandardMaterial({ map: cupTexture(), roughness: 0.55, side: THREE.DoubleSide }));
-  cupMesh.position.y = -0.75; cup.add(cupMesh);
+  cupMesh.position.y = -0.75; cupMesh.receiveShadow = true; cup.add(cupMesh);
   const cupBase = new THREE.Mesh(new THREE.CircleGeometry(0.95, 48), new THREE.MeshStandardMaterial({ color: '#F4EEE4' }));
   cupBase.rotation.x = -Math.PI / 2; cupBase.position.y = -1.5; cup.add(cupBase);
   const cupLip = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.05, 12, 64), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }));
@@ -191,9 +287,9 @@ export function createGelatoScene(canvas, opts = {}) {
   function layout(n, v) {
     if (v === 'cono') {
       return [
-        [], [[0, 0.5, 0, 0.98]],
-        [[0, 0.5, 0, 0.98], [0, 1.42, 0, 0.86]],
-        [[0, 0.5, 0, 0.98], [0, 1.42, 0, 0.86], [0, 2.2, 0, 0.74]],
+        [], [[0, 0.52, 0, 1.0]],
+        [[0, 0.52, 0, 1.0], [0, 1.56, 0, 0.88]],
+        [[0, 0.52, 0, 1.0], [0, 1.56, 0, 0.88], [0, 2.45, 0, 0.76]],
       ][n];
     }
     return [
@@ -205,7 +301,7 @@ export function createGelatoScene(canvas, opts = {}) {
 
   function stackCenter() {
     const n = scoops.length;
-    if (vessel === 'cono') return [-0.1, 0.2, 0.55, 0.95][n];
+    if (vessel === 'cono') return [-0.2, 0.05, 0.4, 0.75][n];
     return [-0.75, -0.35, -0.35, -0.05][n];
   }
 
@@ -232,7 +328,7 @@ export function createGelatoScene(canvas, opts = {}) {
   }
 
   function addScoop(id) {
-    const mesh = makeScoop(id, seedCounter++ * 1.37);
+    const mesh = makeScoop(id, seedCounter++ * 1.37, false);
     mesh.rotation.y = Math.random() * 6;
     stack.add(mesh);
     const s = { id, mesh };

@@ -80,12 +80,14 @@ new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(h
 
 const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 });
 gsap.set('.hero [data-hero]', { opacity: 1 });
+// tamaño final del escenario 3D desde el primer cuadro (antes saltaba al primer scroll)
+gsap.set('[data-hero-stage]', { scale: 0.86 });
 if (!reduced) {
   intro
     .from('.hero h1 .line > span', { yPercent: 115, duration: 1.2, stagger: 0.09 })
     .from('.hero .eyebrow', { y: 16, opacity: 0, duration: 0.9 }, 0.1)
     .from('.hero .lead, .hero__actions', { y: 26, opacity: 0, duration: 1, stagger: 0.08 }, 0.45)
-    .from('[data-hero-stage]', { scale: 0.86, opacity: 0, duration: 1.6 }, 0)
+    .fromTo('[data-hero-stage]', { scale: 0.74, opacity: 0 }, { scale: 0.86, opacity: 1, duration: 1.6 }, 0)
     .from('.hero__photo', { scale: 0, rotate: -30, duration: 1.1, ease: 'back.out(1.7)' }, 0.7)
     .from('.flavor-tag', { y: -20, opacity: 0, duration: 0.8 }, 0.9)
     .from('.hero__strip > div', { y: 30, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.6)
@@ -96,7 +98,7 @@ if (!reduced) {
     showCombo(COMBOS[comboIdx]);
   }, 4200);
   // el escenario se aleja suavemente al bajar
-  gsap.to('[data-hero-stage]', { yPercent: 12, scale: 0.94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('[data-hero-stage]', { yPercent: 0, scale: 0.86 }, { yPercent: 12, scale: 0.8, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__copy', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
 } else {
   $$('.hero [data-hero]').forEach((el) => (el.style.opacity = 1));

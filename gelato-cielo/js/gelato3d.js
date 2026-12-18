@@ -91,37 +91,76 @@ function scoopGeometry(seed, f) {
   return g;
 }
 
-function waffleTexture() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 512;
-  const x = c.getContext('2d');
-  const gr = x.createLinearGradient(0, 0, 512, 512); gr.addColorStop(0, '#E2A862'); gr.addColorStop(1, '#C98840');
-  x.fillStyle = gr; x.fillRect(0, 0, 512, 512);
-  x.strokeStyle = '#9A5A22'; x.lineWidth = 22; x.lineCap = 'round';
-  for (let i = -512; i < 1024; i += 128) {
-    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 512, 512); x.stroke();
-    x.beginPath(); x.moveTo(i + 512, 0); x.lineTo(i, 512); x.stroke();
+// Cono de galleta: cuadros en relieve, horneado irregular y borde bañado en chocolate con chispas.
+// El borde del cono (uv.y = 0) cae en la parte de abajo del lienzo.
+let coneTex = null;
+function coneTextures() {
+  if (coneTex) return coneTex;
+  const W = 1024, H = 512, COLS = 16, ROWS = 8, cw = W / COLS, ch = H / ROWS;
+  const BAND = 0.2 * H; // franja de chocolate junto al borde
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; };
+  const [mc, m] = mk(), [bc, b] = mk(), [rc, r] = mk();
+  const rnd = rand(77);
+  // borde ondulado del chocolate, con gotas hacia la punta
+  const edge = [];
+  const dripLen = [38, 22, 52, 30, 44, 26, 34];
+  for (let x = 0; x <= W; x += 3) {
+    let y = H - BAND + 8 * Math.sin((x / W) * Math.PI * 10) + 4 * Math.sin((x / W) * Math.PI * 26 + 1.3);
+    const k = Math.floor((x + 40) / 170), d = Math.abs(((x + 40) % 170) - 85);
+    if (d < 16) y -= dripLen[k % dripLen.length] * Math.pow(Math.cos((d / 16) * Math.PI / 2), 0.6);
+    edge.push([x, y]);
   }
-  x.strokeStyle = 'rgba(255,225,170,.45)'; x.lineWidth = 5;
-  for (let i = -512; i < 1024; i += 128) { x.beginPath(); x.moveTo(i + 9, 0); x.lineTo(i + 521, 512); x.stroke(); }
-  for (let k = 0; k < 2500; k++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '120,60,20' : '255,230,180'},${Math.random() * 0.25})`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return t;
-}
+  const bandPath = (ctx) => { ctx.beginPath(); ctx.moveTo(0, H); edge.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(W, H); ctx.closePath(); };
 
-function waffleBump() {
-  const c = document.createElement('canvas'); c.width = c.height = 512;
-  const x = c.getContext('2d');
-  x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
-  x.strokeStyle = '#000'; x.lineWidth = 26;
-  for (let i = -512; i < 1024; i += 128) {
-    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 512, 512); x.stroke();
-    x.beginPath(); x.moveTo(i + 512, 0); x.lineTo(i, 512); x.stroke();
+  // --- color ---
+  const g = m.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#C98A45'); g.addColorStop(0.6, '#DDA45C'); g.addColorStop(1, '#E7B46C');
+  m.fillStyle = g; m.fillRect(0, 0, W, H);
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    const x = i * cw, y = j * ch, p = 9;
+    // bolsillo hundido: más oscuro arriba-izquierda, luz abajo-derecha
+    const pg = m.createLinearGradient(x + p, y + p, x + cw - p, y + ch - p);
+    const tone = 0.9 + rnd() * 0.2;
+    pg.addColorStop(0, `rgba(120,64,22,${0.55 * tone})`); pg.addColorStop(0.55, `rgba(176,104,44,${0.35 * tone})`); pg.addColorStop(1, `rgba(255,214,150,${0.35 * tone})`);
+    m.fillStyle = pg; m.beginPath(); m.roundRect(x + p, y + p, cw - 2 * p, ch - 2 * p, 7); m.fill();
   }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
-  return t;
+  // cresta tostada entre bolsillos
+  m.strokeStyle = 'rgba(150,84,30,.45)'; m.lineWidth = 3;
+  for (let i = 0; i <= COLS; i++) { m.beginPath(); m.moveTo(i * cw, 0); m.lineTo(i * cw, H); m.stroke(); }
+  for (let j = 0; j <= ROWS; j++) { m.beginPath(); m.moveTo(0, j * ch); m.lineTo(W, j * ch); m.stroke(); }
+  // horneado irregular
+  for (let k = 0; k < 90; k++) {
+    const x = rnd() * W, y = rnd() * H, rr = 20 + rnd() * 70;
+    const sg = m.createRadialGradient(x, y, 0, x, y, rr);
+    sg.addColorStop(0, `rgba(${rnd() < 0.5 ? '120,60,18' : '255,220,160'},${0.08 + rnd() * 0.1})`); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    m.fillStyle = sg; m.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+  }
+  for (let k = 0; k < 4000; k++) { m.fillStyle = `rgba(${rnd() < 0.6 ? '110,55,15' : '255,235,200'},${rnd() * 0.22})`; m.fillRect(rnd() * W, rnd() * H, 1.5, 1.5); }
+  // chocolate
+  m.save(); bandPath(m); m.clip();
+  const cg = m.createLinearGradient(0, H - BAND - 40, 0, H);
+  cg.addColorStop(0, '#3E2216'); cg.addColorStop(1, '#2B160D');
+  m.fillStyle = cg; m.fillRect(0, 0, W, H);
+  const sprinkle = ['#F294A8', '#B9C98C', '#F7A833', '#7CC3E8', '#FFFDF8'];
+  for (let k = 0; k < 160; k++) {
+    m.save(); m.translate(rnd() * W, H - BAND * 0.85 + rnd() * BAND * 0.8); m.rotate(rnd() * Math.PI);
+    m.fillStyle = sprinkle[k % sprinkle.length]; m.beginPath(); m.roundRect(-6, -2, 12, 4, 2); m.fill(); m.restore();
+  }
+  m.restore();
+
+  // --- relieve ---
+  b.fillStyle = '#fff'; b.fillRect(0, 0, W, H);
+  b.filter = 'blur(4px)'; b.fillStyle = '#1a1a1a';
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { b.beginPath(); b.roundRect(i * cw + 10, j * ch + 10, cw - 20, ch - 20, 8); b.fill(); }
+  b.filter = 'none';
+  b.fillStyle = '#d8d8d8'; bandPath(b); b.fill();
+  // --- rugosidad (canal verde): galleta mate, chocolate brillante ---
+  r.fillStyle = 'rgb(0,215,0)'; r.fillRect(0, 0, W, H);
+  r.fillStyle = 'rgb(0,80,0)'; bandPath(r); r.fill();
+
+  const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  coneTex = { map: tex(mc, true), bump: tex(bc), rough: tex(rc) };
+  return coneTex;
 }
 
 function cupTexture() {
@@ -234,10 +273,10 @@ export function createGelatoScene(canvas, opts = {}) {
   // contenedores
   const cone = new THREE.Group();
   const coneMesh = new THREE.Mesh(new THREE.ConeGeometry(1.02, 2.9, 64, 1, true),
-    new THREE.MeshStandardMaterial({ map: waffleTexture(), bumpMap: waffleBump(), bumpScale: 4, roughness: 0.8, side: THREE.DoubleSide }));
+    new THREE.MeshStandardMaterial({ map: coneTextures().map, bumpMap: coneTextures().bump, bumpScale: 3, roughnessMap: coneTextures().rough, roughness: 1, side: THREE.DoubleSide }));
   coneMesh.receiveShadow = true; coneMesh.castShadow = true;
   coneMesh.rotation.x = Math.PI; coneMesh.position.y = -1.45; cone.add(coneMesh);
-  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.11, 20, 96), new THREE.MeshStandardMaterial({ map: waffleTexture(), bumpMap: waffleBump(), bumpScale: 2, color: '#E0B070', roughness: 0.75 }));
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.11, 20, 96), new THREE.MeshPhysicalMaterial({ color: '#33190F', roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.3 }));
   lip.receiveShadow = true;
   lip.rotation.x = Math.PI / 2; cone.add(lip);
 

@@ -275,7 +275,7 @@ export function createGelatoScene(canvas, opts = {}) {
       m.scale.set(d.sx, d.sy, d.sz);
       const a = (i / 18) * Math.PI * 2 + r() * 0.3;
       const rad = 3.1 + r() * 1.6;
-      m.userData = { a, rad, y: -1.8 + r() * 4.4, sp: 0.05 + r() * 0.08, bob: r() * 6, rs: (r() - 0.5) * 1.4 };
+      m.userData = { base: m.scale.clone(), a, rad, y: -1.8 + r() * 4.4, sp: 0.05 + r() * 0.08, bob: r() * 6, rs: (r() - 0.5) * 1.4 };
       root.add(m); floaters.push(m);
     }
   }
@@ -310,10 +310,10 @@ export function createGelatoScene(canvas, opts = {}) {
     scoops.forEach((s, i) => {
       const [x, y, z, k] = L[i];
       if (animateNew === s && gsap && !reduced) {
-        s.mesh.position.set(x, y + 4.5, z); s.mesh.scale.setScalar(k * 0.7);
-        gsap.to(s.mesh.position, { y, duration: 0.85, ease: 'bounce.out' });
-        gsap.to(s.mesh.scale, { x: k, z: k, duration: 0.5, ease: 'power2.out' });
-        gsap.fromTo(s.mesh.scale, { y: k * 0.7 }, { y: k, duration: 1.1, ease: 'elastic.out(1, 0.35)', delay: 0.35 });
+        s.mesh.position.set(x, y + 1.6, z); s.mesh.scale.setScalar(k * 0.25);
+        gsap.to(s.mesh.position, { y, duration: 0.8, ease: 'bounce.out' });
+        gsap.to(s.mesh.scale, { x: k, z: k, duration: 0.45, ease: 'back.out(2)' });
+        gsap.fromTo(s.mesh.scale, { y: k * 0.25 }, { y: k, duration: 1.1, ease: 'elastic.out(1, 0.35)', delay: 0.2 });
         gsap.fromTo(s.mesh.rotation, { y: -1.2 }, { y: s.mesh.rotation.y, duration: 1, ease: 'power3.out' });
       } else if (gsap && !reduced) {
         gsap.to(s.mesh.position, { x, y, z, duration: 0.6, ease: 'power3.out' });
@@ -380,6 +380,8 @@ export function createGelatoScene(canvas, opts = {}) {
   canvas.style.cursor = 'grab';
   canvas.style.touchAction = 'pan-y';
 
+  const tmpV = new THREE.Vector3();
+  let orbit = 1, orbitY = 1;
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -388,6 +390,11 @@ export function createGelatoScene(canvas, opts = {}) {
     const base = opts.distance || 10.5;
     camera.position.z = camera.aspect < 0.8 ? base * (0.8 / camera.aspect) * 0.92 : base;
     camera.updateProjectionMatrix();
+    // medio ancho/alto visible en el plano de la escena, menos un margen
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    const halfW = halfH * camera.aspect;
+    orbit = Math.min(1, (halfW - 0.6) / 4.9);
+    orbitY = Math.min(1, (halfH - 0.6) / 2.8);
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -408,8 +415,14 @@ export function createGelatoScene(canvas, opts = {}) {
       floaters.forEach((m) => {
         const u = m.userData;
         const a = u.a + t * u.sp;
-        m.position.set(Math.cos(a) * u.rad, u.y + Math.sin(t * 0.9 + u.bob) * 0.25, Math.sin(a) * u.rad * 0.55 - 0.5);
+        m.position.set(Math.cos(a) * u.rad * orbit, (u.y + Math.sin(t * 0.9 + u.bob) * 0.25) * orbitY, Math.sin(a) * u.rad * 0.55 - 0.5);
         m.rotation.x = t * u.rs; m.rotation.y = t * u.rs * 0.7;
+        // nunca tocan el borde del lienzo: se encogen antes de llegar
+        m.getWorldPosition(tmpV).project(camera);
+        const edge = Math.max(Math.abs(tmpV.x), Math.abs(tmpV.y));
+        const k = THREE.MathUtils.smoothstep(1 - edge, 0.04, 0.2);
+        m.scale.copy(m.userData.base).multiplyScalar(k);
+        m.visible = k > 0.01;
       });
     }
     const lowest = vessel === 'cono' ? -2.9 : -1.5;

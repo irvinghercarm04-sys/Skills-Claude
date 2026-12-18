@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "gelato-cielo/index.html"
+        ],
+        "createdAt": "2026-12-18T06:48:40.306Z",
+        "reason": "Claude triage: full-bleed section bands inset their text through the centred .wrap container with 20-56px gutters; marquee is decorative aria-hidden running text meant to bleed"
+      }
+    ]
+  }
+}

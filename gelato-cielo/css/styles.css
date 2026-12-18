@@ -274,12 +274,11 @@ section { position: relative; }
 
 /* ---------- WhatsApp flotante ---------- */
 .fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--wa); color: #fff; cursor: pointer; display: grid; place-items: center;
-  box-shadow: 0 16px 30px -12px rgba(29,170,97,.7); transition: transform .4s var(--spring); animation: fabIn .8s 1.2s var(--spring) both; }
+  box-shadow: 0 14px 28px -12px rgba(42,27,23,.55); transition: transform .4s var(--spring); animation: fabIn .8s 1.2s var(--spring) both; }
 .fab svg { width: 30px; height: 30px; }
 .fab:hover { transform: translateY(-3px) scale(1.05); }
 .fab:active { transform: scale(.94); }
 .fab .count { position: absolute; top: -2px; right: -2px; }
-.fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(29,170,97,.5); animation: ping 2.6s 2s infinite; }
 @keyframes fabIn { from { transform: scale(0) rotate(-40deg); } }
 
 /* ---------- hoja de pedido ---------- */
@@ -399,7 +398,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 45; pointer-event
 .visit::before { width: 340px; height: 138px; right: -70px; bottom: 5%; opacity: .9; }
 
 /* pie: chocolate con brillo */
-.footer { background: radial-gradient(60% 80% at 80% 0%, rgba(242,148,168,.12), transparent 60%), radial-gradient(50% 70% at 0% 100%, rgba(124,195,232,.10), transparent 60%), var(--ink); padding-top: 110px; }
+.footer { background: linear-gradient(180deg, #2A1B17, #22150F); padding-top: 110px; }
 
 /* el contenido siempre encima de las texturas */
 .builder > .wrap, .menu > .wrap, .ingredients > .wrap, .process > .wrap, .visit > .wrap { position: relative; z-index: 1; }

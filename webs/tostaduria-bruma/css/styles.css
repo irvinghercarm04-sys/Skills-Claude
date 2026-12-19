@@ -118,7 +118,7 @@ h1, h2, h3, p { margin: 0; }
 .hero .lead { color: rgba(246,247,245,.78); margin-bottom: 32px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__stage { position: relative; display: grid; justify-items: center; gap: 12px; }
-.hero__stage::before { content: ""; position: absolute; inset: 8% 6% 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,97,60,.28), rgba(232,97,60,0)); filter: blur(10px); }
+
 .machine { position: relative; width: min(100%, 470px); height: auto; max-height: 68svh; overflow: visible; }
 .m-brand { font: 400 30px var(--display); fill: #fff; letter-spacing: .12em; }
 .m-steam path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .5; filter: blur(2px); }
@@ -397,7 +397,7 @@ section { position: relative; }
 .builder::after, .menu::after, .story::after, .gallery::after, .visit::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 
 .builder { --sec: var(--mist); background:
-  radial-gradient(600px 400px at 8% 20%, rgba(240,226,207,.9), transparent 70%),
+  radial-gradient(600px 400px at 8% 20%, rgba(240,226,207,.55), transparent 70%),
   radial-gradient(520px 420px at 95% 80%, rgba(232,97,60,.13), transparent 70%),
   radial-gradient(500px 360px at 70% 6%, rgba(143,163,91,.12), transparent 70%),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%236B4430' fill-opacity='.09'%3E%3Cellipse rx='11' ry='16' transform='translate(32 34) rotate(30)'/%3E%3Cellipse rx='9' ry='13' transform='translate(102 96) rotate(-40)'/%3E%3Cellipse rx='7' ry='10' transform='translate(110 26) rotate(70)'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E9ECEA' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M-2-13c6 9-5 17 2 26' transform='translate(32 34) rotate(30)'/%3E%3Cpath d='M-2-10c5 7-4 14 2 20' transform='translate(102 96) rotate(-40)'/%3E%3Cpath d='M-1-8c4 6-3 10 1 16' transform='translate(110 26) rotate(70)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 140px 140px, var(--mist); }
@@ -411,9 +411,7 @@ section { position: relative; }
 .menu::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .35; mix-blend-mode: multiply; }
 
 .story { --sec: var(--coffee); background:
-  radial-gradient(700px 500px at 12% 95%, rgba(232,97,60,.22), transparent 65%),
-  radial-gradient(600px 400px at 90% 0%, rgba(243,178,122,.12), transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420'%3E%3Cg fill='none' stroke='%23F0E2CF' stroke-opacity='.08' stroke-width='1.6'%3E%3Cpath d='M0 80c90-40 170 30 270-10s200-60 330-10'/%3E%3Cpath d='M0 120c90-40 170 30 270-10s200-60 330-10'/%3E%3Cpath d='M0 160c100-50 180 40 280-5s190-50 320-5'/%3E%3Cpath d='M0 200c100-50 180 40 280-5s190-50 320-5'/%3E%3Cpath d='M0 250c80-30 200 50 300 0s180-40 300 0'/%3E%3Cpath d='M0 290c80-30 200 50 300 0s180-40 300 0'/%3E%3Cpath d='M0 340c110-40 190 30 290-10s210-30 310 10'/%3E%3Cpath d='M0 380c110-40 190 30 290-10s210-30 310 10'/%3E%3Cellipse cx='430' cy='200' rx='60' ry='26'/%3E%3Cellipse cx='430' cy='200' rx='34' ry='13'/%3E%3Cellipse cx='130' cy='310' rx='44' ry='18'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 600px 420px, var(--coffee); }
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420'%3E%3Cg fill='none' stroke='%23F0E2CF' stroke-opacity='.08' stroke-width='1.6'%3E%3Cpath d='M0 80c90-40 170 30 270-10s200-60 330-10'/%3E%3Cpath d='M0 120c90-40 170 30 270-10s200-60 330-10'/%3E%3Cpath d='M0 160c100-50 180 40 280-5s190-50 320-5'/%3E%3Cpath d='M0 200c100-50 180 40 280-5s190-50 320-5'/%3E%3Cpath d='M0 250c80-30 200 50 300 0s180-40 300 0'/%3E%3Cpath d='M0 290c80-30 200 50 300 0s180-40 300 0'/%3E%3Cpath d='M0 340c110-40 190 30 290-10s210-30 310 10'/%3E%3Cpath d='M0 380c110-40 190 30 290-10s210-30 310 10'/%3E%3Cellipse cx='430' cy='200' rx='60' ry='26'/%3E%3Cellipse cx='430' cy='200' rx='34' ry='13'/%3E%3Cellipse cx='130' cy='310' rx='44' ry='18'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 600px 420px, var(--coffee); }
 .story::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .3; mix-blend-mode: overlay; }
 
 .gallery { --sec: #DCE4E7; background:
@@ -422,17 +420,13 @@ section { position: relative; }
 .gallery::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .16; mix-blend-mode: multiply; }
 
 .visit { --sec: var(--night); background:
-  radial-gradient(800px 420px at 85% 100%, rgba(220,227,230,.12), transparent 70%),
-  radial-gradient(600px 400px at 0% 0%, rgba(232,97,60,.12), transparent 70%),
-  radial-gradient(rgba(233,236,234,.08) 1.2px, transparent 1.6px) 0 0 / 24px 24px, var(--night); }
+  linear-gradient(180deg, #1C2330, #202939), radial-gradient(rgba(233,236,234,.08) 1.2px, transparent 1.6px) 0 0 / 24px 24px, var(--night); }
 .visit::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .25; mix-blend-mode: overlay; }
 .footer { --sec: #12171F; position: relative; }
 
 /* cielo del héroe: estrellas, grano y brillo cálido */
 .hero::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .22; mix-blend-mode: overlay; pointer-events: none; }
 .hero { background:
-  radial-gradient(700px 500px at 75% 45%, rgba(232,97,60,.16), transparent 70%),
-  radial-gradient(900px 400px at 20% 0%, rgba(124,152,190,.18), transparent 70%),
   linear-gradient(180deg, #121823 0%, var(--night) 55%, #2A3546 100%); }
 .stars { position: absolute; inset: 0 0 45% 0; background:
   radial-gradient(1.4px 1.4px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 22% 42%, #fff, transparent),
@@ -523,7 +517,7 @@ section { position: relative; }
 .lights rect:nth-child(3n) { animation-delay: -1s; } .lights rect:nth-child(4n) { animation-delay: -2s; }
 .stars { opacity: .8; background-size: 100% 100%; }
 .stars::before { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(2px 2px at 12% 30%, #fff, transparent), radial-gradient(2.4px 2.4px at 44% 22%, #FFE6C7, transparent),
+  radial-gradient(2px 2px at 12% 30%, #fff, transparent), radial-gradient(2.4px 2.4px at 44% 22%, #fff, transparent),
   radial-gradient(1.8px 1.8px at 58% 40%, #fff, transparent), radial-gradient(2px 2px at 78% 12%, #fff, transparent),
-  radial-gradient(1.6px 1.6px at 30% 8%, #fff, transparent), radial-gradient(2.2px 2.2px at 90% 34%, #FFE6C7, transparent);
+  radial-gradient(1.6px 1.6px at 30% 8%, #fff, transparent), radial-gradient(2.2px 2.2px at 90% 34%, #fff, transparent);
   animation: twinkle 5s ease-in-out infinite alternate-reverse; }

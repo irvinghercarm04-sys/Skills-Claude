@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tostaduría Bruma · Café de especialidad en Puebla</title>
+  <meta name="claude:search" content="Landing page for a fictional specialty coffee roaster and café in Puebla, Mexico, written in Spanish. An animated espresso machine pours coffee that splashes into a glass, visitors build their own drink by adding espresso, milk, foam, ice, syrups and spices and watch it fill, browse the full menu with MXN prices, a product gallery, a short story with a roasting bean that changes color on scroll, live opening hours and an illustrated reference map, then order by WhatsApp in demo mode. Night-blue, misty white, coffee brown and coral look with hand-drawn style SVG illustrations.">
+  <meta name="description" content="Café de especialidad tostado en el Centro Histórico de Puebla. Arma tu café, mira el menú y pide por WhatsApp. Lunes a viernes 7:30–21:00, sábado y domingo 8:30–21:30.">
+  <meta name="theme-color" content="#1C2330">
+  <meta property="og:title" content="Tostaduría Bruma · Café de especialidad en Puebla">
+  <meta property="og:description" content="Café tostado en casa. Arma tu bebida y pide por WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='18' ry='26' fill='%236B4430' transform='rotate(25 32 32)'/%3E%3Cpath d='M26 10c10 14-6 30 6 44' stroke='%23F0E2CF' stroke-width='4' fill='none' transform='rotate(25 32 32)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<!-- Demostración: el botón de envío muestra un aviso con el mensaje en vez de abrir WhatsApp. data-wa queda para la versión real. -->
+<body data-wa="520000000000">
+  <a class="skip" href="#arma">Saltar a «Arma tu café»</a>
+
+  <!-- Ilustraciones de productos (se reutilizan en galería, menú y vista previa) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-crema" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A066"/><stop offset="1" stop-color="#8A5530"/></linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset=".85" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+      <radialGradient id="g-top" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9894F"/><stop offset=".75" stop-color="#8E5732"/><stop offset="1" stop-color="#5A341D"/></radialGradient>
+    </defs>
+    <symbol id="p-espresso" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="160" rx="74" ry="16" fill="#E9E2D8"/><ellipse cx="100" cy="156" rx="74" ry="14" fill="#fff"/>
+      <path d="M50 92h100l-10 56a12 12 0 0 1-12 10H72a12 12 0 0 1-12-10Z" fill="#fff"/>
+      <path d="M150 100c22 0 22 30 0 30" fill="none" stroke="#fff" stroke-width="10"/>
+      <ellipse cx="100" cy="92" rx="50" ry="11" fill="url(#g-crema)"/>
+      <path d="M82 90c6-4 14 4 22 0s12-2 16 1" stroke="#F0CFA1" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="steam" d="M86 70c-8-12 8-18 0-32M112 72c-8-12 8-18 0-32" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+    <symbol id="p-americano" viewBox="0 0 200 200">
+      <path d="M58 54h84l-6 104a14 14 0 0 1-14 13H78a14 14 0 0 1-14-13Z" fill="#F5F1EA"/>
+      <path d="M140 76c30 0 30 46 0 46" fill="none" stroke="#F5F1EA" stroke-width="11"/>
+      <ellipse cx="100" cy="56" rx="42" ry="9" fill="#3B2216"/>
+      <ellipse cx="94" cy="55" rx="16" ry="3" fill="#6B4430"/>
+      <rect x="64" y="104" width="72" height="22" rx="4" fill="#E8613C"/>
+      <path class="steam" d="M88 40c-8-12 8-18 0-30M110 42c-8-12 8-18 0-30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+    <symbol id="p-latte" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="104" rx="88" ry="88" fill="#F7F3EC"/>
+      <path d="M182 104c14 0 14 22 0 22" stroke="#F7F3EC" stroke-width="12" fill="none"/>
+      <circle cx="100" cy="104" r="66" fill="url(#g-top)"/>
+      <path d="M100 150c-34-22-46-40-34-56 8-11 24-10 34 4 10-14 26-15 34-4 12 16 0 34-34 56Z" fill="#F6E7D2"/>
+      <path d="M100 150c-14-10-20-22-14-30 4-5 10-4 14 2 4-6 10-7 14-2 6 8 0 20-14 30Z" fill="#E1BE93"/>
+      <circle cx="156" cy="62" r="8" fill="#F4D58D"/><path d="M152 56c4-8 10-8 14-4" stroke="#7A9B4D" stroke-width="3" fill="none"/>
+    </symbol>
+    <symbol id="p-cappuccino" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="104" rx="88" ry="88" fill="#E6EEF0"/>
+      <ellipse cx="100" cy="104" rx="74" ry="74" fill="#fff"/>
+      <circle cx="100" cy="104" r="60" fill="#F3E3CB"/>
+      <circle cx="100" cy="104" r="60" fill="none" stroke="#B5783F" stroke-width="10" opacity=".5"/>
+      <g fill="#9A5A2C" opacity=".85"><circle cx="82" cy="92" r="3"/><circle cx="104" cy="84" r="2.5"/><circle cx="120" cy="100" r="3"/><circle cx="96" cy="112" r="2"/><circle cx="112" cy="122" r="3"/><circle cx="86" cy="124" r="2.5"/><circle cx="72" cy="108" r="2"/><circle cx="126" cy="82" r="2"/><circle cx="100" cy="98" r="2"/></g>
+      <g transform="rotate(-30 160 150)"><rect x="128" y="146" width="66" height="10" rx="5" fill="#A1623A"/><rect x="128" y="146" width="66" height="10" rx="5" fill="none" stroke="#7B4626" stroke-width="2"/></g>
+    </symbol>
+    <symbol id="p-matcha" viewBox="0 0 200 200">
+      <path d="M30 96h140c0 44-30 72-70 72S30 140 30 96Z" fill="#3E4A5C"/>
+      <path d="M30 96h140c0 6-1 12-3 18H33c-2-6-3-12-3-18Z" fill="#56647A"/>
+      <ellipse cx="100" cy="96" rx="70" ry="16" fill="#8FB25A"/>
+      <ellipse cx="100" cy="94" rx="52" ry="9" fill="#B6D27E"/>
+      <g stroke="#E3CFA4" stroke-width="3"><path d="M150 30l-22 56"/><path d="M158 34l-24 54"/><path d="M142 28l-18 56"/></g>
+      <rect x="146" y="12" width="16" height="26" rx="6" fill="#C8A26B" transform="rotate(20 154 25)"/>
+    </symbol>
+    <symbol id="p-coldbrew" viewBox="0 0 200 200">
+      <path d="M56 36h88l-10 136a10 10 0 0 1-10 9H76a10 10 0 0 1-10-9Z" fill="#2B1A12"/>
+      <g fill="#fff" opacity=".35"><rect x="72" y="58" width="26" height="24" rx="5" transform="rotate(-12 85 70)"/><rect x="102" y="80" width="26" height="24" rx="5" transform="rotate(14 115 92)"/><rect x="78" y="104" width="24" height="22" rx="5" transform="rotate(8 90 115)"/></g>
+      <path d="M56 36h88l-10 136a10 10 0 0 1-10 9H76a10 10 0 0 1-10-9Z" fill="url(#g-glass)"/>
+      <circle cx="140" cy="40" r="26" fill="#F29A3A"/><circle cx="140" cy="40" r="20" fill="#F8C26A"/>
+      <g stroke="#F29A3A" stroke-width="2.5"><path d="M140 22v36M122 40h36M127 27l26 26M153 27l-26 26"/></g>
+      <rect x="110" y="6" width="7" height="90" rx="3.5" fill="#E8613C" transform="rotate(12 113 50)"/>
+    </symbol>
+    <symbol id="p-icedlatte" viewBox="0 0 200 200">
+      <clipPath id="cl-il"><path d="M54 40h92l-10 132a10 10 0 0 1-10 9H74a10 10 0 0 1-10-9Z"/></clipPath>
+      <g clip-path="url(#cl-il)">
+        <rect x="40" y="40" width="120" height="150" fill="#EFE2CF"/>
+        <path d="M40 110c20-8 40 8 60 0s40-8 60 0v80H40Z" fill="#B57A47"/>
+        <path d="M40 150c20-6 40 6 60 0s40-6 60 0v40H40Z" fill="#6E4127"/>
+        <g fill="#fff" opacity=".55"><rect x="70" y="52" width="24" height="22" rx="5" transform="rotate(-10 82 63)"/><rect x="104" y="64" width="24" height="22" rx="5" transform="rotate(16 116 75)"/></g>
+      </g>
+      <path d="M58 50c10 30 2 60 14 100M140 48c-10 34 0 66-12 104" stroke="#D88B3C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M54 40h92l-10 132a10 10 0 0 1-10 9H74a10 10 0 0 1-10-9Z" fill="url(#g-glass)"/>
+      <rect x="112" y="4" width="7" height="90" rx="3.5" fill="#20303F" transform="rotate(14 115 50)"/>
+    </symbol>
+    <symbol id="p-tonic" viewBox="0 0 200 200">
+      <clipPath id="cl-tn"><path d="M60 30h80v140a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10Z"/></clipPath>
+      <g clip-path="url(#cl-tn)">
+        <rect x="50" y="30" width="100" height="160" fill="#E9F1EE"/>
+        <path d="M50 60c16-10 34 8 50 0s34-10 50 0v40c-16-6-34 6-50 0s-34-6-50 0Z" fill="#A56A3D"/>
+        <rect x="50" y="56" width="100" height="10" fill="#6B3F22"/>
+        <g fill="#fff"><circle cx="78" cy="140" r="3"/><circle cx="92" cy="120" r="2.5"/><circle cx="118" cy="150" r="3.5"/><circle cx="110" cy="126" r="2"/><circle cx="84" cy="160" r="2"/><circle cx="124" cy="112" r="2.5"/></g>
+      </g>
+      <path d="M60 30h80v140a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10Z" fill="url(#g-glass)"/>
+      <path d="M118 22c16-8 34 4 30 22-12-2-26-8-30-22Z" fill="#F29A3A"/>
+    </symbol>
+    <symbol id="p-croissant" viewBox="0 0 200 200">
+      <path d="M20 128c10-50 60-82 80-82s70 32 80 82c-14 8-30 4-40-6-12 14-28 20-40 20s-28-6-40-20c-10 10-26 14-40 6Z" fill="#D9913E"/>
+      <path d="M62 70c8 20 10 44 2 64M100 48v92M138 70c-8 20-10 44-2 64" stroke="#A9661F" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M40 100c14-24 36-42 60-46" stroke="#F2C272" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="100" cy="160" rx="70" ry="8" fill="#1C2330" opacity=".12"/>
+    </symbol>
+    <symbol id="p-panque" viewBox="0 0 200 200">
+      <path d="M34 90c0-30 30-46 66-46s66 16 66 46v62a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8Z" fill="#F2D27A"/>
+      <path d="M34 90c0-30 30-46 66-46s66 16 66 46c-10 8-22-4-34 4s-22-6-32 2-22-6-32 2-24-8-34-8Z" fill="#FBF5E6"/>
+      <g fill="#2B2B2B"><circle cx="70" cy="116" r="2.4"/><circle cx="96" cy="128" r="2.4"/><circle cx="124" cy="112" r="2.4"/><circle cx="140" cy="138" r="2.4"/><circle cx="84" cy="146" r="2.4"/><circle cx="114" cy="146" r="2.4"/><circle cx="58" cy="138" r="2.4"/><circle cx="150" cy="114" r="2.4"/></g>
+      <path d="M150 40a18 18 0 1 1-1 36" fill="#E8D24A"/><path d="M150 46a12 12 0 1 1 0 24" fill="#F7EBA0"/>
+    </symbol>
+    <symbol id="p-bagel" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="128" rx="80" ry="34" fill="#C98A47"/>
+      <path d="M24 112c18-6 40 4 60-2s46 6 70-2 24 2 24 2" stroke="#F6F1E8" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M30 100c20 10 40-6 62 2s40-8 58 0 24-2 24-2" stroke="#F08A6C" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="86" rx="80" ry="34" fill="#D69A55"/>
+      <ellipse cx="100" cy="80" rx="22" ry="9" fill="#9B6331"/>
+      <g fill="#FBF2DE"><ellipse cx="60" cy="74" rx="3" ry="1.6"/><ellipse cx="80" cy="64" rx="3" ry="1.6"/><ellipse cx="128" cy="66" rx="3" ry="1.6"/><ellipse cx="146" cy="82" rx="3" ry="1.6"/><ellipse cx="66" cy="96" rx="3" ry="1.6"/><ellipse cx="132" cy="100" rx="3" ry="1.6"/></g>
+      <path d="M150 104l10-10M156 110l10-8" stroke="#5E8C47" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-sandwich" viewBox="0 0 200 200">
+      <path d="M26 150 100 40l74 110Z" fill="#E7C58E"/>
+      <path d="M34 140 100 52l66 88Z" fill="#FAF1DE"/>
+      <path d="M26 150h148v10H26Z" fill="#C99A5B"/>
+      <path d="M26 132c16 6 30-6 46 0s30-6 46 0 30-6 56 0" stroke="#6D9A3E" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M30 140c20 4 40-4 70 0s50-4 70 0" stroke="#F0B9A6" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#4E7F34"><circle cx="72" cy="118" r="5"/><circle cx="104" cy="110" r="4"/><circle cx="128" cy="122" r="5"/></g>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="logo" href="#top" aria-label="Tostaduría Bruma, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="11" ry="16" fill="#8A5530" transform="rotate(25 20 20)"/><path d="M17 6c6 9-4 19 4 28" stroke="#F3E6D3" stroke-width="2.5" fill="none" transform="rotate(25 20 20)"/></svg>
+        <span>Tostaduría <em>Bruma</em></span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#arma">Arma tu café</a>
+        <a href="#menu">Menú</a>
+        <a href="#historia">Historia</a>
+        <a href="#galeria">Galería</a>
+        <a href="#visita">Visítanos</a>
+      </nav>
+      <span class="status" data-status><i></i><span>Consultando horario…</span></span>
+      <button class="btn btn--coral btn--sm" data-open-order type="button">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+        <span>Pedido</span><b class="count" data-count hidden>0</b>
+      </button>
+    </div>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol></svg>
+
+  <main id="top">
+    <!-- HÉROE: cafetera que sirve -->
+    <section class="hero" aria-labelledby="h1">
+      <div class="mist" aria-hidden="true">
+        <svg class="volcano" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400V300l220-40 180-90 90-24 60 10 70-30 40 6 160 110 200 30 180 20 240 10v98Z" fill="#273244"/><path d="M490 146l60 10 70-30 40 6 28 18c-30-6-50 10-70 4s-40 10-62 4-40 4-66-12Z" fill="#E9ECEA" opacity=".85"/><path d="M0 400V340l300-30 260 20 300-40 280 30 300-10v90Z" fill="#212B3A"/></svg>
+        <span class="fog f1"></span><span class="fog f2"></span><span class="fog f3"></span><span class="fog f4"></span>
+      </div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="h1" class="display" data-hero>
+            <span class="line"><span>Café tostado</span></span>
+            <span class="line"><span>entre la <em>bruma</em></span></span>
+            <span class="line"><span>de Puebla.</span></span>
+          </h1>
+          <p class="lead" data-hero>Tostamos granos de la Sierra Norte cada martes y los servimos aquí mismo, en el Centro Histórico. Un espresso doble desde $45.</p>
+          <div class="hero__actions" data-hero>
+            <a class="btn btn--coral" href="#arma">Arma tu café</a>
+            <a class="btn btn--line" href="#menu">Ver el menú</a>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-hero-stage>
+          <svg class="machine" viewBox="0 0 420 540" role="img" aria-labelledby="mach-t">
+            <title id="mach-t">Cafetera de espresso sirviendo café en un vaso de vidrio</title>
+            <defs>
+              <linearGradient id="m-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CFD4"/><stop offset=".18" stop-color="#F4F6F7"/><stop offset=".5" stop-color="#D4DADF"/><stop offset=".85" stop-color="#9EA7AF"/><stop offset="1" stop-color="#C1C8CE"/></linearGradient>
+              <linearGradient id="m-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8613C"/><stop offset="1" stop-color="#C94A28"/></linearGradient>
+              <linearGradient id="m-coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A4E"/><stop offset=".12" stop-color="#7A4527"/><stop offset="1" stop-color="#3A2014"/></linearGradient>
+              <linearGradient id="m-stream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A321C"/><stop offset=".5" stop-color="#9C6036"/><stop offset="1" stop-color="#5A321C"/></linearGradient>
+              <clipPath id="m-cupclip"><path d="M152 372h116l-9 98a12 12 0 0 1-12 11h-74a12 12 0 0 1-12-11Z"/></clipPath>
+            </defs>
+            <!-- cuerpo -->
+            <rect x="40" y="30" width="340" height="232" rx="26" fill="url(#m-body)"/>
+            <rect x="60" y="48" width="300" height="150" rx="16" fill="url(#m-face)"/>
+            <text x="210" y="96" text-anchor="middle" class="m-brand">BRUMA</text>
+            <!-- manómetro -->
+            <g transform="translate(118 140)">
+              <circle r="30" fill="#F6F1E8" stroke="#2B1A12" stroke-width="4"/>
+              <path d="M-20 10a22 22 0 0 1 40 0" stroke="#E8613C" stroke-width="4" fill="none"/>
+              <line class="m-needle" x1="0" y1="0" x2="0" y2="-22" stroke="#2B1A12" stroke-width="3" stroke-linecap="round"/>
+              <circle r="4" fill="#2B1A12"/>
+            </g>
+            <!-- botones -->
+            <g class="m-btns">
+              <circle cx="250" cy="140" r="13" fill="#2B1A12"/><circle class="m-light" cx="250" cy="140" r="6" fill="#5A6470"/>
+              <circle cx="292" cy="140" r="13" fill="#2B1A12"/><circle cx="292" cy="140" r="6" fill="#5A6470"/>
+            </g>
+            <!-- vaporizador -->
+            <path d="M356 210v120c0 10-6 16-14 18" stroke="#9EA7AF" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <!-- grupo y portafiltro -->
+            <rect x="160" y="262" width="100" height="24" rx="6" fill="#8D969E"/>
+            <path d="M150 286h120l-8 22H158Z" fill="#59626B"/>
+            <rect class="m-handle" x="30" y="290" width="130" height="16" rx="8" fill="#2B1A12"/>
+            <rect x="196" y="306" width="10" height="14" rx="3" fill="#59626B"/><rect x="214" y="306" width="10" height="14" rx="3" fill="#59626B"/>
+            <!-- chorros -->
+            <rect class="m-stream s1" x="198" y="318" width="6" height="0" rx="3" fill="url(#m-stream)"/>
+            <rect class="m-stream s2" x="216" y="318" width="6" height="0" rx="3" fill="url(#m-stream)"/>
+            <!-- base y charola -->
+            <rect x="40" y="262" width="22" height="226" rx="8" fill="#B2BAC1"/>
+            <rect x="358" y="262" width="22" height="226" rx="8" fill="#B2BAC1"/>
+            <rect x="28" y="484" width="364" height="30" rx="10" fill="#59626B"/>
+            <rect x="70" y="480" width="280" height="8" rx="4" fill="#3E464E"/>
+            <!-- vaso de vidrio -->
+            <g class="m-cup">
+              <g clip-path="url(#m-cupclip)">
+                <rect class="m-fill" x="140" y="482" width="140" height="120" fill="url(#m-coffee)"/>
+                <ellipse class="m-surface" cx="210" cy="482" rx="62" ry="6" fill="#D8A26A"/>
+                <ellipse class="m-ripple" cx="210" cy="482" rx="8" ry="2" fill="none" stroke="#F3D3A6" stroke-width="2" opacity="0"/>
+              </g>
+              <path d="M152 372h116l-9 98a12 12 0 0 1-12 11h-74a12 12 0 0 1-12-11Z" fill="url(#g-glass)" stroke="rgba(255,255,255,.7)" stroke-width="3"/>
+              <path d="M268 392c26 2 26 52-4 54" stroke="rgba(255,255,255,.7)" stroke-width="6" fill="none"/>
+              <path d="M164 384l-4 70" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            </g>
+            <g class="m-splash"></g>
+            <g class="m-steam" opacity="0">
+              <path d="M188 360c-14-20 14-30 0-56" /><path d="M214 356c-14-22 14-32 0-60" /><path d="M240 360c-14-20 14-30 0-54" />
+            </g>
+          </svg>
+          <div class="hero__controls">
+            <button class="btn btn--light btn--sm" type="button" data-brew>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5Zm12 1h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <span data-brew-label>Servir otro</span>
+            </button>
+            <p class="brew-tag" aria-live="polite"><span data-brew-t>Extracción 0 s</span> · 9 bar · 93 °C</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero__strip wrap" data-hero>
+        <div><small>Lunes a viernes</small><strong>7:30 – 21:00</strong></div>
+        <div><small>Sábado y domingo</small><strong>8:30 – 21:30</strong></div>
+        <div><small>Tostamos</small><strong>Cada martes</strong></div>
+        <div><small>Dónde</small><strong>Centro Histórico, Puebla</strong></div>
+      </div>
+    </section>
+
+    <!-- MARQUESINA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Espresso doble</span><i></i><span>Cold brew cítrico</span><i></i><span>Cappuccino canela</span><i></i><span>Matcha ceremonial</span><i></i><span>Tonic espresso</span><i></i><span>Croissant de mantequilla</span><i></i>
+        <span>Espresso doble</span><i></i><span>Cold brew cítrico</span><i></i><span>Cappuccino canela</span><i></i><span>Matcha ceremonial</span><i></i><span>Tonic espresso</span><i></i><span>Croissant de mantequilla</span><i></i>
+      </div>
+    </div>
+
+    <!-- ARMA TU CAFÉ -->
+    <section class="builder" id="arma" aria-labelledby="h-arma">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <h2 id="h-arma" class="h2">Arma tu café y míralo llenarse.</h2>
+          <p class="lead">Toca los ingredientes en el orden que quieras. Si tu mezcla coincide con una bebida del menú, te decimos cuál es.</p>
+        </header>
+        <div class="builder__grid">
+          <ul class="ings" role="list" data-ings></ul>
+
+          <div class="glass-panel">
+            <div class="glass-stage">
+              <svg class="glass" viewBox="0 0 300 380" role="img" aria-labelledby="glass-t" data-glass>
+                <title id="glass-t">Tu vaso con los ingredientes que agregaste</title>
+                <defs>
+                  <clipPath id="b-clip"><path d="M58 70h184l-16 250a16 16 0 0 1-16 15H90a16 16 0 0 1-16-15Z"/></clipPath>
+                  <filter id="b-goo"><feGaussianBlur stdDeviation="1.4"/></filter>
+                  <pattern id="b-bubbles" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="6" cy="8" r="2" fill="#fff" opacity=".6"/><circle cx="20" cy="22" r="1.4" fill="#fff" opacity=".5"/><circle cx="24" cy="6" r="1" fill="#fff" opacity=".6"/></pattern>
+                </defs>
+                <ellipse cx="150" cy="348" rx="110" ry="12" fill="#1C2330" opacity=".12" class="b-shadow"/>
+                <g class="b-tilt">
+                  <g clip-path="url(#b-clip)">
+                    <rect x="40" y="40" width="220" height="300" fill="#fff" opacity=".25"/>
+                    <g class="b-layers" data-layers></g>
+                    <g class="b-ice" data-ice></g>
+                    <g class="b-top" data-top></g>
+                  </g>
+                  <g class="b-drizzle" data-drizzle></g>
+                  <path class="b-outline" d="M58 70h184l-16 250a16 16 0 0 1-16 15H90a16 16 0 0 1-16-15Z" fill="url(#g-glass)" stroke="#1C2330" stroke-opacity=".28" stroke-width="3"/>
+                  <path d="M76 92l-12 200" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+                  <g class="b-cond" data-cond opacity="0"><circle cx="210" cy="140" r="3"/><circle cx="222" cy="190" r="2.4"/><circle cx="204" cy="240" r="3.2"/><circle cx="216" cy="286" r="2"/><circle cx="94" cy="250" r="2.6"/><circle cx="100" cy="170" r="2"/></g>
+                  <g data-garnish></g>
+                </g>
+                <g data-pour></g>
+                <g data-fx></g>
+                <g class="b-steam" data-steam opacity="0"><path d="M118 56c-12-18 12-26 0-48"/><path d="M150 52c-12-18 12-28 0-50"/><path d="M182 56c-12-18 12-26 0-48"/></g>
+              </svg>
+              <p class="glass-empty" data-glass-empty>Tu vaso está vacío. Empieza con un espresso.</p>
+              <div class="meter" aria-hidden="true"><span data-meter></span></div>
+            </div>
+            <div class="glass-info" aria-live="polite">
+              <p class="match" data-match-kicker>Tu creación</p>
+              <h3 class="match__name" data-match>Vaso vacío</h3>
+              <p class="match__list" data-recipe>Sin ingredientes todavía.</p>
+            </div>
+            <div class="glass-foot">
+              <div class="price"><small>Precio</small><strong>$<span data-bprice>0</span></strong></div>
+              <div class="glass-actions">
+                <button class="icon-btn" type="button" data-undo aria-label="Quitar el último ingrediente" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <button class="icon-btn" type="button" data-empty aria-label="Vaciar el vaso" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="btn btn--coral" type="button" data-add-drink disabled>Agregar al pedido</button>
+              </div>
+            </div>
+            <div class="presets">
+              <span>Recetas rápidas:</span>
+              <button type="button" data-preset="cappuccino">Cappuccino canela</button>
+              <button type="button" data-preset="tonic">Tonic espresso</button>
+              <button type="button" data-preset="icedcaramel">Latte helado caramelo</button>
+              <button type="button" data-preset="coldbrew">Cold brew cítrico</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="menu" id="menu" aria-labelledby="h-menu">
+      <div class="wrap">
+        <header class="sec-head sec-head--row" data-reveal>
+          <h2 id="h-menu" class="h2">El menú completo, con precios.</h2>
+          <div class="tabs" role="tablist" aria-label="Categorías del menú">
+            <button role="tab" type="button" aria-selected="true" aria-controls="p-calientes" id="t-calientes" data-tab>Calientes</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="p-frias" id="t-frias" data-tab tabindex="-1">Frías</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="p-pan" id="t-pan" data-tab tabindex="-1">Panadería y comida</button>
+            <span class="tabs__pill" aria-hidden="true"></span>
+          </div>
+        </header>
+        <div class="panels" data-panels></div>
+        <p class="menu__note">Precios en pesos mexicanos (MXN), IVA incluido. Leche de avena o almendra sin costo extra.</p>
+      </div>
+      <div class="peek" aria-hidden="true" data-peek><svg viewBox="0 0 200 200"><use href="#p-espresso"/></svg></div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="story" id="historia" aria-labelledby="h-story">
+      <div class="wrap story__grid">
+        <div class="story__bean" aria-hidden="true">
+          <svg viewBox="0 0 240 320" class="bean" data-bean>
+            <defs><radialGradient id="bean-shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+            <g transform="rotate(18 120 160)">
+              <ellipse class="bean__body" cx="120" cy="160" rx="84" ry="128" fill="#8FA35B"/>
+              <ellipse cx="120" cy="160" rx="84" ry="128" fill="url(#bean-shine)"/>
+              <path class="bean__crack" d="M110 40c34 46-30 96 6 150 16 24 10 58-2 82" stroke="#5F7036" stroke-width="10" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="roast">
+            <div class="roast__temp"><span data-temp>24</span> °C</div>
+            <div class="roast__bar"><span data-roast-bar></span></div>
+            <div class="roast__stage" data-roast-stage>Grano verde</div>
+          </div>
+        </div>
+        <div class="story__copy">
+          <h2 id="h-story" class="h2">Empezamos con un tostador de 5 kilos en un patio de la 5 Oriente.</h2>
+          <ol class="chapters" data-chapters>
+            <li data-roast="0"><b>2019</b><div><h3>El patio</h3><p>Un tostador usado, un costal de grano de Cuetzalan y vecinos que se asomaban por el olor. Vendíamos bolsas de medio kilo por la ventana.</p></div></li>
+            <li data-roast="1"><b>2021</b><div><h3>La barra</h3><p>Pusimos seis bancos y una cafetera de dos grupos. La bruma de las mañanas poblanas se quedó en el nombre.</p></div></li>
+            <li data-roast="2"><b>Hoy</b><div><h3>Del costal a tu taza</h3><p>Compramos directo a productores de la Sierra Norte, tostamos cada martes y servimos solo café de menos de un mes de tueste.</p></div></li>
+          </ol>
+          <p class="sample">Negocio y datos de muestra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery" id="galeria" aria-labelledby="h-gal">
+      <div class="wrap">
+        <header class="sec-head sec-head--row" data-reveal>
+          <h2 id="h-gal" class="h2">Lo que sale de la barra y del horno.</h2>
+          <div class="gal-nav">
+            <button class="icon-btn icon-btn--dark" type="button" data-gal="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="icon-btn icon-btn--dark" type="button" data-gal="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </header>
+      </div>
+      <div class="gal" tabindex="0" aria-label="Galería de productos; usa las flechas para moverte" data-gal-track></div>
+    </section>
+
+    <!-- VISITA: horario + mapa -->
+    <section class="visit" id="visita" aria-labelledby="h-visit">
+      <div class="wrap visit__grid">
+        <div class="visit__info">
+          <h2 id="h-visit" class="h2">Pásate por tu café de la mañana.</h2>
+          <p class="big-status" data-status-big><i></i><span>Consultando horario…</span></p>
+          <table class="hours" aria-label="Horario por día"><tbody data-hours></tbody></table>
+          <p class="addr">Av. 5 Oriente, a dos cuadras del Zócalo · Centro Histórico, Puebla, Pue.<br><small>Dirección de muestra para este negocio ficticio.</small></p>
+          <div class="visit__actions">
+            <button class="btn btn--wa" type="button" data-open-order><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir por WhatsApp</button>
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Hist%C3%B3rico+Puebla" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+
+        <figure class="map" data-map>
+          <svg viewBox="0 0 600 520" role="img" aria-labelledby="map-t map-d">
+            <title id="map-t">Mapa de referencia del Centro Histórico de Puebla</title>
+            <desc id="map-d">Retícula de calles con el Zócalo y la Catedral al centro; Tostaduría Bruma está dos cuadras al oriente, sobre la Av. 5 Oriente.</desc>
+            <rect width="600" height="520" fill="#EDEFEC"/>
+            <g class="map__blocks" fill="#DCE0DA"></g>
+            
+            <g class="map__main" stroke="#F7E6C9" stroke-width="20" stroke-linecap="square">
+              <line x1="300" y1="0" x2="300" y2="520"/><line x1="0" y1="260" x2="600" y2="260"/>
+            </g>
+            <!-- Zócalo y Catedral -->
+            <rect x="214" y="270" width="76" height="76" rx="4" fill="#B9CFA0"/>
+            <g fill="#9DBA80"><circle cx="232" cy="288" r="7"/><circle cx="272" cy="288" r="7"/><circle cx="232" cy="328" r="7"/><circle cx="272" cy="328" r="7"/><circle cx="252" cy="308" r="9" fill="#F2F4F1"/></g>
+            <rect x="214" y="356" width="76" height="68" rx="4" fill="#C9B9A6"/>
+            <g fill="#A89580"><rect x="218" y="360" width="16" height="22" rx="2"/><rect x="270" y="360" width="16" height="22" rx="2"/></g>
+            <g class="map__labels">
+              <text x="252" y="252" text-anchor="middle">Zócalo</text>
+              <text x="252" y="442" text-anchor="middle">Catedral</text>
+              <text x="310" y="40" transform="rotate(90 310 40)">16 de Septiembre · 5 de Mayo</text>
+              <text x="20" y="250">Av. Reforma</text>
+              <text x="430" y="250">Av. 5 Oriente</text>
+              <text x="470" y="132">Barrio del Artista</text>
+            </g>
+            <path class="map__route" d="M290 308H310V276H470" fill="none" stroke="#E8613C" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <g class="map__you"><circle cx="252" cy="308" r="7" fill="#20303F"/><circle cx="252" cy="308" r="7" fill="none" stroke="#20303F" stroke-width="2" class="map__ring"/></g>
+            <g class="map__pin" transform="translate(470 270)">
+              <ellipse cx="0" cy="6" rx="12" ry="4" fill="#1C2330" opacity=".25" class="map__pin-shadow"/>
+              <g class="map__pin-body">
+                <path d="M0 0c-8-14-24-24-24-42a24 24 0 0 1 48 0c0 18-16 28-24 42Z" fill="#E8613C"/>
+                <circle cy="-42" r="13" fill="#fff"/>
+                <ellipse cy="-42" rx="6" ry="9" fill="#6B4430" transform="rotate(25 0 -42)"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption><b>Tostaduría Bruma</b> · 2 cuadras al oriente del Zócalo, unos 3 minutos a pie. <span>Mapa de referencia, no a escala.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__word" aria-hidden="true">Tostaduría <em>Bruma</em></p>
+      <div class="footer__row">
+        <p>Café de especialidad · Centro Histórico, Puebla · Lunes a viernes 7:30–21:00 · Sábado y domingo 8:30–21:30</p>
+        <p>Sitio de demostración de un negocio ficticio. Ilustraciones hechas en SVG.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <button class="fab" type="button" data-open-order aria-label="Abrir pedido por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    <b class="count" data-count hidden>0</b>
+  </button>
+
+  <!-- Hoja de pedido + aviso de demo -->
+  <div class="sheet" data-sheet hidden>
+    <div class="sheet__scrim" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="demo-tab" role="note">
+        <span class="demo-tab__chip">Web de prueba</span>
+        <p><strong>Web de demostración:</strong> el negocio es ficticio. Al enviar verás el mensaje que le llegaría por WhatsApp.</p>
+      </div>
+      <div class="sheet__head">
+        <h2 id="sheet-title">Tu pedido</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar pedido">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ul class="order" data-order role="list"></ul>
+      <p class="order__empty" data-order-empty>Aún no agregas nada. Arma tu café o elige algo del menú; también puedes escribir sin pedido.</p>
+      <div class="sheet__fields">
+        <label class="field"><span>Tu nombre</span><input type="text" id="nombre" name="nombre" autocomplete="given-name" placeholder="Para saber a quién entregarle" data-name></label>
+        <fieldset class="field field--seg">
+          <legend>Entrega</legend>
+          <label><input type="radio" id="ent-recoger" name="entrega" value="Paso a recoger" checked> Paso a recoger</label>
+          <label><input type="radio" id="ent-domicilio" name="entrega" value="Envío a domicilio"> A domicilio</label>
+        </fieldset>
+      </div>
+      <div class="sheet__foot">
+        <div class="total"><small>Total</small><strong>$<span data-total>0</span> MXN</strong></div>
+        <button class="btn btn--wa btn--block" type="button" data-send>
+          <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+          <span>Enviar pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso de demostración al enviar por WhatsApp (mismo aviso que Gelato Cielo) -->
+  <div class="demo" data-demo hidden>
+    <div class="demo__scrim" data-demo-close></div>
+    <div class="demo__card" role="dialog" aria-modal="true" aria-labelledby="demo-title" aria-describedby="demo-desc">
+      <span class="demo-tab__chip">Solo demostración</span>
+      <h2 id="demo-title">Este negocio es ficticio</h2>
+      <p id="demo-desc">Esta página es una web de demostración, así que el botón no abre WhatsApp. En la web de tu negocio esta función ya viene incluida: cada pedido llega a tu WhatsApp con el mensaje escrito, como este:</p>
+      <div class="chat" aria-label="Vista previa del mensaje">
+        <div class="chat__head">
+          <span class="chat__avatar" aria-hidden="true"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="11" ry="16" fill="#8A5530" transform="rotate(25 20 20)"/><path d="M17 6c6 9-4 19 4 28" stroke="#F3E6D3" stroke-width="2.5" fill="none" transform="rotate(25 20 20)"/></svg></span>
+          <div><strong>Tostaduría Bruma</strong><small>Mensaje de demostración</small></div>
+        </div>
+        <div class="chat__body">
+          <p class="chat__bubble"><span data-demo-msg></span><time data-demo-time></time></p>
+        </div>
+      </div>
+      <div class="demo__actions">
+        <button class="btn btn--line-dark" type="button" data-demo-copy>Copiar mensaje</button>
+        <button class="btn btn--ink" type="button" data-demo-close>Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div class="fly-layer" aria-hidden="true" data-fly></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

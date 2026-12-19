@@ -217,13 +217,13 @@ const INGS = [
   { id: 'espresso', name: 'Espresso', note: 'Doble, 60 ml', type: 'liquid', color: '#4A2716', amt: 0.16, hot: 1 },
   { id: 'coldbrew', name: 'Cold brew', note: '18 h en frío', type: 'liquid', color: '#2E1A10', amt: 0.34, cold: 1 },
   { id: 'matcha', name: 'Matcha', note: 'Ceremonial', type: 'liquid', color: '#7FA347', amt: 0.16, hot: 1 },
-  { id: 'agua', name: 'Agua caliente', note: 'A 92 °C', type: 'liquid', color: '#B89270', alpha: 0.55, amt: 0.3, hot: 1 },
-  { id: 'leche', name: 'Leche vaporizada', note: 'Entera o vegetal', type: 'liquid', color: '#F1E6D4', amt: 0.3 },
-  { id: 'espuma', name: 'Espuma de leche', note: 'Sedosa', type: 'foam', color: '#FFFDF8', amt: 0.12 },
-  { id: 'tonica', name: 'Agua tónica', note: 'Con burbujas', type: 'liquid', color: '#DDEDE8', bubbles: 1, amt: 0.32, cold: 1 },
+  { id: 'agua', name: 'Agua caliente', short: 'Agua', note: 'A 92 °C', type: 'liquid', color: '#B89270', alpha: 0.55, amt: 0.3, hot: 1 },
+  { id: 'leche', name: 'Leche vaporizada', short: 'Leche', note: 'Entera o vegetal', type: 'liquid', color: '#F1E6D4', amt: 0.3 },
+  { id: 'espuma', name: 'Espuma de leche', short: 'Espuma', note: 'Sedosa', type: 'foam', color: '#FFFDF8', amt: 0.12 },
+  { id: 'tonica', name: 'Agua tónica', short: 'Tónica', note: 'Con burbujas', type: 'liquid', color: '#DDEDE8', bubbles: 1, amt: 0.32, cold: 1 },
   { id: 'hielo', name: 'Hielo', note: 'Tres cubos', type: 'ice', amt: 0, cold: 1 },
   { id: 'vainilla', name: 'Vainilla', note: 'Jarabe de la casa', type: 'syrup', color: '#E2BD7A', amt: 0.05 },
-  { id: 'caramelo', name: 'Caramelo salado', note: 'Hecho aquí', type: 'syrup', color: '#C7762E', amt: 0.05, drizzle: 1 },
+  { id: 'caramelo', name: 'Caramelo salado', short: 'Caramelo', note: 'Hecho aquí', type: 'syrup', color: '#C7762E', amt: 0.05, drizzle: 1 },
   { id: 'canela', name: 'Canela', note: 'Recién molida', type: 'spice', color: '#9A5A2C', amt: 0 },
   { id: 'naranja', name: 'Naranja', note: 'Cáscara fresca', type: 'garnish', color: '#F29A3A', amt: 0, cold: 1 },
 ];
@@ -268,7 +268,7 @@ const builder = (() => {
   list.innerHTML = INGS.map((i) => `
     <li><button class="ing" type="button" data-ing="${i.id}" aria-pressed="false">
       <span class="ing__swatch" style="--c:${SWATCH[i.id]}"><svg viewBox="0 0 30 30" aria-hidden="true">${ICON[i.type]}</svg></span>
-      <strong>${i.name}</strong><small>${i.note}</small>
+      <strong><span class="ing__l">${i.name}</span><span class="ing__s">${i.short || i.name}</span></strong><small>${i.note}</small>
     </button></li>`).join('');
 
   /* surface (brillo) y espuma */
@@ -572,6 +572,13 @@ const builder = (() => {
   });
 
   info();
+  /* en tableta y móvil, el botón flotante no tapa los ingredientes */
+  const fab = $('.fab');
+  const app = $('#arma-app');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([en]) => fab.classList.toggle('is-away', en.isIntersecting && innerWidth <= 900), { threshold: 0.35 });
+    io.observe(app);
+  }
   return { add };
 })();
 
@@ -994,11 +1001,26 @@ if (hasGsap && !reduced) {
   ScrollTrigger.create({ onUpdate: (s) => { const v = Math.min(4, 1 + Math.abs(s.getVelocity()) / 600); gsap.to(mq, { timeScale: v, duration: 0.2, overwrite: true, onComplete: () => gsap.to(mq, { timeScale: 1, duration: 0.8 }) }); } });
 
   ScrollTrigger.batch('[data-reveal]', { start: 'top 85%', once: true, onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }) });
-  gsap.from('.ing', { scrollTrigger: { trigger: '[data-ings]', start: 'top 80%', once: true }, y: 40, opacity: 0, scale: 0.9, duration: 0.6, stagger: { each: 0.05, grid: 'auto', from: 'start' }, ease: 'back.out(1.6)' });
-  gsap.from('.glass-panel', { scrollTrigger: { trigger: '.glass-panel', start: 'top 85%', once: true }, y: 50, opacity: 0, duration: 0.9, ease: 'power3.out' });
-  gsap.from('#p-calientes .item', { scrollTrigger: { trigger: '[data-panels]', start: 'top 80%', once: true }, y: 30, opacity: 0, duration: 0.6, stagger: 0.07, ease: 'power3.out' });
-  gsap.from('.card', { scrollTrigger: { trigger: '[data-gal-track]', start: 'top 85%', once: true }, x: 120, opacity: 0, rotation: 4, duration: 0.9, stagger: 0.07, ease: 'power3.out' });
-  gsap.from('.footer__word', { scrollTrigger: { trigger: '.footer', start: 'top 90%', once: true }, yPercent: 60, opacity: 0, duration: 1.1, ease: 'power4.out' });
+  /* entradas al aparecer en pantalla (IntersectionObserver: robusto en móvil) */
+  const enter = (trigger, targets, from) => {
+    const t = $(trigger);
+    if (!t) return;
+    const { duration, stagger, ease, ...start } = from;
+    gsap.set(targets, start);
+    const io = new IntersectionObserver((ents) => {
+      if (!ents.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      gsap.to(targets, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: duration || 0.7, stagger: stagger || 0, ease: ease || 'power3.out', clearProps: 'transform,opacity' });
+    }, { threshold: 0.12 });
+    io.observe(t);
+  };
+  enter('[data-ings]', '.ing', { y: 40, opacity: 0, scale: 0.9, stagger: 0.04, ease: 'back.out(1.6)', duration: 0.6 });
+  enter('.glass-panel', '.glass-panel', { y: 50, opacity: 0, duration: 0.9 });
+  enter('[data-panels]', '#p-calientes .item', { y: 30, opacity: 0, stagger: 0.07, duration: 0.6 });
+  enter('[data-gal-track]', '.card', { x: 120, opacity: 0, rotation: 4, stagger: 0.07, duration: 0.9 });
+  enter('.footer', '.footer__word', { y: 60, opacity: 0, duration: 1.1, ease: 'power4.out' });
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 } else {
   $$('[data-reveal]').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
   hero.brew?.(false);

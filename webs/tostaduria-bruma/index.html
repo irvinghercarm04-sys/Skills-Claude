@@ -18,7 +18,7 @@
 </head>
 <!-- Demostración: el botón de envío muestra un aviso con el mensaje en vez de abrir WhatsApp. data-wa queda para la versión real. -->
 <body data-wa="520000000000">
-  <a class="skip" href="#arma">Saltar a «Arma tu café»</a>
+  <a class="skip" href="#arma-app">Saltar a «Arma tu café»</a>
 
   <!-- Ilustraciones de productos (se reutilizan en galería, menú y vista previa) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -136,7 +136,7 @@
         <span>Tostaduría <em>Bruma</em></span>
       </a>
       <nav class="nav__links" aria-label="Principal">
-        <a href="#arma">Arma tu café</a>
+        <a href="#arma-app">Arma tu café</a>
         <a href="#menu">Menú</a>
         <a href="#historia">Historia</a>
         <a href="#galeria">Galería</a>
@@ -156,8 +156,31 @@
     <!-- HÉROE: cafetera que sirve -->
     <section class="hero" aria-labelledby="h1">
       <div class="mist" aria-hidden="true">
-        <svg class="volcano" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400V300l220-40 180-90 90-24 60 10 70-30 40 6 160 110 200 30 180 20 240 10v98Z" fill="#273244"/><path d="M490 146l60 10 70-30 40 6 28 18c-30-6-50 10-70 4s-40 10-62 4-40 4-66-12Z" fill="#E9ECEA" opacity=".85"/><path d="M0 400V340l300-30 260 20 300-40 280 30 300-10v90Z" fill="#212B3A"/></svg>
-        <span class="fog f1"></span><span class="fog f2"></span><span class="fog f3"></span><span class="fog f4"></span>
+        <svg class="volcano" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="v-popo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A63"/><stop offset="1" stop-color="#202938"/></linearGradient>
+            <linearGradient id="v-izta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34425A"/><stop offset="1" stop-color="#1F2735"/></linearGradient>
+            <linearGradient id="v-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F7F5"/><stop offset="1" stop-color="#AEB9C6"/></linearGradient>
+            <radialGradient id="v-glow" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#E8613C" stop-opacity=".35"/><stop offset="1" stop-color="#E8613C" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="760" cy="420" rx="760" ry="260" fill="url(#v-glow)"/>
+          <path d="M1000 420V300c80-14 140-40 200-48 40-6 70 4 110 18 50 18 90 24 130 26v124Z" fill="#26303F"/>
+          <path d="M0 420V300c90-26 170-46 250-58 50-8 90-30 140-26 46 4 74-14 120-6 60 10 90 44 160 70 40 14 70 30 100 40v100Z" fill="url(#v-izta)"/>
+          <path d="M250 242c50-8 90-30 140-26 46 4 74-14 120-6 30 5 52 16 74 30-30-8-52-4-74 4-24-14-50-6-74 2-28-12-56 4-90 2-40 8-60 0-96-6Z" fill="url(#v-snow)" opacity=".22"/>
+          <path d="M380 420 560 262c80-70 150-150 180-164h40c30 14 100 94 180 164l240 98Z" fill="url(#v-popo)"/>
+          <path d="M692 140c23-28 43-42 48-42h40c8 2 30 22 48 42-18-8-30 6-46-2-16 12-30-2-44 10-14-10-28 2-46-8Z" fill="url(#v-snow)"/>
+          <path d="M716 120 706 168M746 112l-4 60M790 116l10 52" stroke="#F6F7F5" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <g class="plume"><circle cx="760" cy="86" r="14"/><circle cx="772" cy="70" r="18"/><circle cx="790" cy="50" r="22"/><circle cx="816" cy="30" r="26"/></g>
+          <path d="M0 420V352c140-16 300-8 460 6s320 4 480-10 340-12 500 0v72Z" fill="#1A2230"/>
+          <g fill="#121823">
+            <path d="M0 420V384h40v-14h18v14h30v-22h24v22h40l6-12 6 12h28v-30a16 16 0 0 1 32 0v30h36v-18h22v18h40V420Z"/>
+            <path d="M330 420V364h12v-40l8-14 8 14v40h10v-24a24 24 0 0 1 48 0v24h10v-40l8-14 8 14v40h12v56Z"/>
+            <path d="M560 420v-34h44v-16h20v16h50l10-18 10 18h44v-28a20 20 0 0 1 40 0v28h60v-12h40v12h70v34Z"/>
+            <path d="M980 420v-40h30v-26l10-16 10 16v26h40v-14h26v14h50a22 22 0 0 1 44 0h60v-18h30v18h60v-22l8-12 8 12v22h64v40Z"/>
+          </g>
+          <g class="lights" fill="#F3B27A"><rect x="64" y="392" width="4" height="5"/><rect x="126" y="388" width="4" height="5"/><rect x="216" y="394" width="4" height="5"/><rect x="346" y="378" width="3" height="5"/><rect x="420" y="380" width="3" height="5"/><rect x="380" y="392" width="5" height="6"/><rect x="612" y="396" width="4" height="5"/><rect x="700" y="392" width="4" height="5"/><rect x="790" y="398" width="4" height="5"/><rect x="1018" y="364" width="3" height="5"/><rect x="1100" y="392" width="4" height="5"/><rect x="1190" y="394" width="4" height="5"/><rect x="1300" y="386" width="4" height="5"/><rect x="1380" y="396" width="4" height="5"/></g>
+        </svg>
+        <span class="stars"></span><span class="stars stars--b"></span><span class="fog f1"></span><span class="fog f2"></span><span class="fog f3"></span><span class="fog f4"></span>
       </div>
       <div class="wrap hero__grid">
         <div class="hero__copy">
@@ -168,7 +191,7 @@
           </h1>
           <p class="lead" data-hero>Tostamos granos de la Sierra Norte cada martes y los servimos aquí mismo, en el Centro Histórico. Un espresso doble desde $45.</p>
           <div class="hero__actions" data-hero>
-            <a class="btn btn--coral" href="#arma">Arma tu café</a>
+            <a class="btn btn--coral" href="#arma-app">Arma tu café</a>
             <a class="btn btn--line" href="#menu">Ver el menú</a>
           </div>
         </div>
@@ -262,7 +285,7 @@
           <h2 id="h-arma" class="h2">Arma tu café y míralo llenarse.</h2>
           <p class="lead">Toca los ingredientes en el orden que quieras. Si tu mezcla coincide con una bebida del menú, te decimos cuál es.</p>
         </header>
-        <div class="builder__grid">
+        <div class="builder__grid" id="arma-app">
           <ul class="ings" role="list" data-ings></ul>
 
           <div class="glass-panel">
@@ -309,7 +332,7 @@
                 <button class="icon-btn" type="button" data-empty aria-label="Vaciar el vaso" disabled>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
-                <button class="btn btn--coral" type="button" data-add-drink disabled>Agregar al pedido</button>
+                <button class="btn btn--coral" type="button" data-add-drink disabled><span>Agregar<span class="xs-hide"> al pedido</span></span></button>
               </div>
             </div>
             <div class="presets">

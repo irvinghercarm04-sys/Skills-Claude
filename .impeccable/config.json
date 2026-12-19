@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-18T06:55:58.171Z",
         "reason": "Claude triage: bisected to the builder panel, where the only inner boxed div is the Cono/Vaso segmented control floating over the 3D canvas; it is a control, not a card"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "webs/tostaduria-bruma/index.html"
+        ],
+        "createdAt": "2026-12-19T19:23:34.604Z",
+        "reason": "Claude triage: full-bleed section bands inset content through the centred .wrap container; marquee is decorative aria-hidden running text (same exception as gelato-cielo)"
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "webs/tostaduria-bruma/index.html"
+        ],
+        "createdAt": "2026-12-19T19:23:34.611Z",
+        "reason": "Claude triage: deliberately drawn SVG espresso machine whose parts (needle, streams, fill, cup, steam) are animated individually; a photo could not pour"
       }
     ]
   }

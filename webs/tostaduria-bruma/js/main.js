@@ -234,16 +234,16 @@ const ICON = {
   garnish: '<circle cx="15" cy="15" r="11" fill="rgba(255,255,255,.9)"/><g stroke="#F29A3A" stroke-width="2"><path d="M15 6v18M6 15h18M9 9l12 12M21 9 9 21"/></g>',
 };
 const INGS = [
-  { id: 'espresso', name: 'Espresso', note: 'Doble, 60 ml', type: 'liquid', color: '#4A2716', amt: 0.2, hot: 1 },
-  { id: 'coldbrew', name: 'Cold brew', note: '18 h en frío', type: 'liquid', color: '#2E1A10', amt: 0.34, cold: 1 },
-  { id: 'matcha', name: 'Matcha', note: 'Ceremonial', type: 'liquid', color: '#7FA347', amt: 0.16, hot: 1 },
-  { id: 'agua', name: 'Agua caliente', short: 'Agua', note: 'A 92 °C', type: 'liquid', color: '#B89270', alpha: 0.55, amt: 0.3, hot: 1 },
-  { id: 'leche', name: 'Leche vaporizada', short: 'Leche', note: 'Entera o vegetal', type: 'liquid', color: '#F1E6D4', amt: 0.3 },
+  { id: 'espresso', name: 'Espresso', note: 'Doble, 60 ml', type: 'liquid', color: '#5A2C12', amt: 0.2, hot: 1, tint: 3 },
+  { id: 'coldbrew', name: 'Cold brew', note: '18 h en frío', type: 'liquid', color: '#2E1A10', amt: 0.34, cold: 1, tint: 3 },
+  { id: 'matcha', name: 'Matcha', note: 'Ceremonial', type: 'liquid', color: '#7FA347', amt: 0.16, hot: 1, tint: 2.2 },
+  { id: 'agua', name: 'Agua caliente', short: 'Agua', note: 'A 92 °C', type: 'liquid', color: '#BFE0EC', alpha: 0.42, amt: 0.3, hot: 1, tint: 0.15, diluent: 1 },
+  { id: 'leche', name: 'Leche vaporizada', short: 'Leche', note: 'Entera o vegetal', type: 'liquid', color: '#F4E2C6', amt: 0.3, tint: 1 },
   { id: 'espuma', name: 'Espuma de leche', short: 'Espuma', note: 'Sedosa', type: 'foam', color: '#FFFDF8', amt: 0.12 },
-  { id: 'tonica', name: 'Agua tónica', short: 'Tónica', note: 'Con burbujas', type: 'liquid', color: '#DDEDE8', bubbles: 1, amt: 0.32, cold: 1 },
+  { id: 'tonica', name: 'Agua tónica', short: 'Tónica', note: 'Con burbujas', type: 'liquid', color: '#CFEAE3', alpha: 0.55, bubbles: 1, amt: 0.32, cold: 1, tint: 0.25, diluent: 1 },
   { id: 'hielo', name: 'Hielo', note: 'Tres cubos', type: 'ice', amt: 0, cold: 1 },
-  { id: 'vainilla', name: 'Vainilla', note: 'Jarabe de la casa', type: 'syrup', color: '#E2BD7A', amt: 0.05 },
-  { id: 'caramelo', name: 'Caramelo salado', short: 'Caramelo', note: 'Hecho aquí', type: 'syrup', color: '#C7762E', amt: 0.05, drizzle: 1 },
+  { id: 'vainilla', name: 'Vainilla', note: 'Jarabe de la casa', type: 'syrup', color: '#E2BD7A', amt: 0.05, tint: 0.4 },
+  { id: 'caramelo', name: 'Caramelo salado', short: 'Caramelo', note: 'Hecho aquí', type: 'syrup', color: '#C7762E', amt: 0.05, drizzle: 1, tint: 0.6 },
   { id: 'canela', name: 'Canela', note: 'Recién molida', type: 'spice', color: '#9A5A2C', amt: 0 },
   { id: 'naranja', name: 'Naranja', note: 'Cáscara fresca', type: 'garnish', color: '#F29A3A', amt: 0, cold: 1 },
 ];
@@ -261,6 +261,29 @@ const RECIPES = [
 ];
 const BASE = { espresso: 45, coldbrew: 60, matcha: 65 };
 const EXTRA = { espresso: 18, leche: 12, espuma: 6, vainilla: 10, caramelo: 10, canela: 4, naranja: 5, agua: 4, tonica: 18, hielo: 3, coldbrew: 20, matcha: 25 };
+/* Combinaciones que no dejamos armar (con el motivo que se muestra) */
+const MAX_INGS = 6;
+const BASES = ['espresso', 'coldbrew', 'matcha', 'leche'];
+const ON_TOP = new Set(['espuma', 'canela', 'naranja']);
+const CLASH = [
+  ['tonica', 'leche', 'La tónica corta la leche.'],
+  ['tonica', 'espuma', 'La tónica corta la espuma de leche.'],
+  ['naranja', 'leche', 'La naranja corta la leche.'],
+  ['naranja', 'espuma', 'La naranja corta la espuma de leche.'],
+  ['agua', 'leche', 'Agua y leche juntas: queda aguado. Elige una.'],
+  ['agua', 'tonica', 'Agua caliente o tónica, pero no las dos.'],
+  ['agua', 'coldbrew', 'El cold brew ya viene listo: no lleva agua.'],
+  ['coldbrew', 'matcha', 'Cold brew y matcha no combinan.'],
+  ['canela', 'tonica', 'La canela no va con tónica.'],
+];
+function blockReason(ids, id) {
+  if (ids.includes(id)) return '';
+  const ing = ING[id];
+  if (ids.length >= MAX_INGS) return `Máximo ${MAX_INGS} ingredientes: con más ya no sabe a nada.`;
+  if (ON_TOP.has(id) && !ids.some((x) => ING[x].type === 'liquid')) return `${ing.short || ing.name} va encima: primero agrega café, matcha o leche.`;
+  const c = CLASH.find(([a, b]) => (a === id && ids.includes(b)) || (b === id && ids.includes(a)));
+  return c ? c[2] : '';
+}
 const PRESETS = {
   cappuccino: ['espresso', 'leche', 'espuma', 'canela'],
   tonic: ['hielo', 'tonica', 'espresso', 'naranja'],
@@ -318,8 +341,47 @@ const builder = (() => {
     return { pos, surf: y };
   }
   const used = (ids) => Object.values(amounts(ids)).reduce((a, v) => a + v, 0);
-  const fixedUsed = (ids) => ids.filter((id) => !FILLERS.has(id)).reduce((a, id) => a + ING[id].amt, 0);
-  const fits = (ids, id) => FILLERS.has(id) || fixedUsed([...ids, id]) <= 1 + 1e-6;
+
+  /* Mezcla de colores: los líquidos y jarabes se funden hacia un color común según
+     cuánto hay de cada uno y cuánto tiñe (el espresso tiñe mucho, el agua casi nada).
+     La espuma, la canela y la naranja quedan aparte. */
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const toHex = (a) => '#' + a.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const lerpC = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
+  // al promediar colores se apagan; esto les devuelve calidez
+  function saturate(rgb, f) {
+    const m = (rgb[0] + rgb[1] + rgb[2]) / 3;
+    return toHex(rgb.map((v) => Math.max(0, Math.min(255, m + (v - m) * f))));
+  }
+  function mixTargets(ids) {
+    const a = amounts(ids), parts = ids.filter((id) => ING[id].tint);
+    let w = 0, rgb = [0, 0, 0], al = 0;
+    let aw = 0;
+    parts.forEach((id) => {
+      const k = a[id] * ING[id].tint;
+      if (!ING[id].diluent) { w += k; hex(ING[id].color).forEach((v, i) => { rgb[i] += v * k; }); }
+      al += (ING[id].alpha ?? 1) * a[id]; aw += a[id];
+    });
+    const out = {};
+    if (!w || parts.length < 2) { parts.forEach((id) => { out[id] = { fill: ING[id].color, o: ING[id].alpha ?? 1 }; }); return out; }
+    const mix = saturate(rgb.map((v) => v / w), 1.45), mo = Math.min(1, al / aw + 0.16);
+    parts.forEach((id) => {
+      const t = ING[id].type === 'syrup' ? 0.7 : 0.92;
+      const o0 = ING[id].alpha ?? 1;
+      out[id] = { fill: lerpC(ING[id].color, mix, t), o: o0 + (mo - o0) * t };
+    });
+    return out;
+  }
+  function blendColors(dur, delay = 0) {
+    const tg = mixTargets(chosen);
+    chosen.forEach((id) => {
+      const g = els.get(id), t = tg[id];
+      if (!g || !t) return;
+      const attrs = { fill: t.fill, 'fill-opacity': t.o };
+      if (reduced || !hasGsap || !dur) { Object.entries(attrs).forEach(([k, v]) => g._rect.setAttribute(k, v)); return; }
+      gsap.to(g._rect, { attr: attrs, duration: dur, delay, ease: 'sine.inOut', overwrite: 'auto' });
+    });
+  }
 
   function makeLayer(id) {
     const ing = ING[id];
@@ -329,14 +391,14 @@ const builder = (() => {
       const bumps = svgEl('path', { fill: ing.color, d: '' }, g);
       g._bumps = bumps; g._rect = r;
     } else {
-      const r = svgEl('rect', { x: 40, width: 220, y: BOTTOM, height: 0, fill: ing.color, 'fill-opacity': ing.alpha ?? 1 }, g);
+      const r = svgEl('rect', { x: 40, width: 220, y: BOTTOM, height: 0, fill: ing.color, 'fill-opacity': ing.alpha ?? 1, filter: 'url(#b-melt)' }, g);
       g._rect = r;
       if (ing.bubbles) { g._bub = svgEl('rect', { x: 40, width: 220, y: BOTTOM, height: 0, fill: 'url(#b-bubbles)' }, g); }
     }
     return g;
   }
   function setLayer(g, y, h) {
-    g._rect.setAttribute('y', y); g._rect.setAttribute('height', Math.max(0, h));
+    g._rect.setAttribute('y', y); g._rect.setAttribute('height', h > 0.5 ? h + (g._bumps ? 0 : 9) : 0); // se encima sobre la capa de abajo para fundirse
     if (g._bub) { g._bub.setAttribute('y', y); g._bub.setAttribute('height', Math.max(0, h)); }
     if (g._bumps) {
       let d = `M40 ${y + 6}`;
@@ -372,6 +434,7 @@ const builder = (() => {
     if (reduced || !hasGsap || dur === 0) { s.y = surf; apply(); }
     else gsap.to(s, { y: surf, duration: dur, ease: 'power1.inOut', onUpdate: apply });
     $('[data-meter]').style.height = `${Math.min(100, used(chosen) * 100)}%`;
+    blendColors(dur ? dur + 0.6 : 0, dur ? dur * 0.5 : 0);
   }
 
   /* chorro de vertido + salpicaduras */
@@ -507,24 +570,29 @@ const builder = (() => {
     if (chosen.length) {
       const near = !m && RECIPES.map((r) => ({ r, miss: r.req.filter((x) => !set.has(x)), extra: chosen.filter((x) => !r.req.includes(x) && !r.opt.includes(x)) })).filter((o) => o.miss.length === 1 && !o.extra.length)[0];
       rec.textContent = chosen.map((id) => ING[id].name).join(' · ') + (near ? ` — agrega ${ING[near.miss[0]].name.toLowerCase()} y tienes un ${near.r.name}.` : '');
+      if (!hasBase()) rec.textContent = chosen.map((id) => ING[id].name).join(' · ') + ' — falta la base: espresso, cold brew, matcha o leche.';
     }
     $('[data-bprice]').textContent = price;
-    $('[data-add-drink]').disabled = !chosen.length;
+    $('[data-add-drink]').disabled = !hasBase();
     $('[data-undo]').disabled = !chosen.length;
     $('[data-empty]').disabled = !chosen.length;
     $('[data-glass-empty]').classList.toggle('is-off', chosen.length > 0);
     $$('[data-ing]').forEach((b) => {
       const id = b.dataset.ing, on = set.has(id);
       b.setAttribute('aria-pressed', on);
-      b.disabled = !on && !fits(chosen, id);
+      const why = on ? '' : blockReason(chosen, id);
+      b.classList.toggle('is-blocked', !!why);
+      b.setAttribute('aria-disabled', why ? 'true' : 'false');
+      if (why) b.title = why; else b.removeAttribute('title');
     });
     return { price, name: name || 'Creación de la casa', match: m };
   }
 
+  const hasBase = () => chosen.some((id) => BASES.includes(id));
   function add(id) {
     const ing = ING[id];
     if (chosen.includes(id)) return remove(id);
-    if (!fits(chosen, id)) return;
+    if (blockReason(chosen, id)) return;
     chosen.push(id);
     const dur = 1.1;
     if (ing.type === 'ice') addIce();
@@ -557,6 +625,8 @@ const builder = (() => {
       if (g && hasGsap && !reduced) gsap.to(g, { opacity: 0, duration: 0.3, onComplete: () => g.remove() });
       else g?.remove();
     }
+    // sin líquido, lo que va encima ya no tiene dónde quedarse
+    if (!chosen.some((x) => ING[x].type === 'liquid')) chosen.filter((x) => ON_TOP.has(x)).forEach((x) => remove(x));
     animateTo(0.6);
     info(); updateTemp();
   }
@@ -583,6 +653,12 @@ const builder = (() => {
   list.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ing]');
     if (!b || busy) return;
+    const why = blockReason(chosen, b.dataset.ing);
+    if (why) {
+      toast(why, true);
+      if (hasGsap && !reduced) gsap.fromTo(b, { x: 0 }, { x: 6, duration: 0.06, repeat: 5, yoyo: true, ease: 'sine.inOut', clearProps: 'x' });
+      return;
+    }
     add(b.dataset.ing);
   });
   $('[data-undo]').addEventListener('click', () => { if (chosen.length && !busy) remove(chosen.at(-1)); });
@@ -873,9 +949,10 @@ function burst(from) {
 
 /* aviso flotante */
 let toastT;
-function toast(msg) {
+function toast(msg, wrap = false) {
   const t = $('[data-toast]');
   t.textContent = msg;
+  t.classList.toggle('toast--wrap', wrap);
   t.classList.add('is-on');
   clearTimeout(toastT);
   toastT = setTimeout(() => t.classList.remove('is-on'), 2200);

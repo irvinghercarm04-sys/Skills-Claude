@@ -234,7 +234,7 @@ const ICON = {
   garnish: '<circle cx="15" cy="15" r="11" fill="rgba(255,255,255,.9)"/><g stroke="#F29A3A" stroke-width="2"><path d="M15 6v18M6 15h18M9 9l12 12M21 9 9 21"/></g>',
 };
 const INGS = [
-  { id: 'espresso', name: 'Espresso', note: 'Doble, 60 ml', type: 'liquid', color: '#4A2716', amt: 0.16, hot: 1 },
+  { id: 'espresso', name: 'Espresso', note: 'Doble, 60 ml', type: 'liquid', color: '#4A2716', amt: 0.2, hot: 1 },
   { id: 'coldbrew', name: 'Cold brew', note: '18 h en frío', type: 'liquid', color: '#2E1A10', amt: 0.34, cold: 1 },
   { id: 'matcha', name: 'Matcha', note: 'Ceremonial', type: 'liquid', color: '#7FA347', amt: 0.16, hot: 1 },
   { id: 'agua', name: 'Agua caliente', short: 'Agua', note: 'A 92 °C', type: 'liquid', color: '#B89270', alpha: 0.55, amt: 0.3, hot: 1 },
@@ -301,13 +301,25 @@ const builder = (() => {
     const foam = ids.filter((id) => ING[id].type === 'foam');
     return [...syr, ...liq, ...foam];
   }
+  /* Los líquidos de relleno (leche, agua, tónica, cold brew) se estiran para que el vaso
+     quede casi lleno; espresso, matcha, jarabes y espuma conservan su medida. */
+  const FILLERS = new Set(['coldbrew', 'agua', 'leche', 'tonica']);
+  const FULL_AT = 0.9;
+  function amounts(ids) {
+    const fixed = ids.filter((id) => !FILLERS.has(id)).reduce((a, id) => a + ING[id].amt, 0);
+    const fillW = ids.filter((id) => FILLERS.has(id)).reduce((a, id) => a + ING[id].amt, 0);
+    const k = fillW ? Math.max(FULL_AT - fixed, 0.15) / fillW : 0;
+    return Object.fromEntries(ids.map((id) => [id, FILLERS.has(id) ? ING[id].amt * k : ING[id].amt]));
+  }
   function layout(ids) {
     let y = BOTTOM;
-    const pos = {};
-    stackOrder(ids).forEach((id) => { const h = ING[id].amt * H; y -= h; pos[id] = { y, h }; });
+    const pos = {}, a = amounts(ids);
+    stackOrder(ids).forEach((id) => { const h = a[id] * H; y -= h; pos[id] = { y, h }; });
     return { pos, surf: y };
   }
-  const used = (ids) => ids.reduce((a, id) => a + ING[id].amt, 0);
+  const used = (ids) => Object.values(amounts(ids)).reduce((a, v) => a + v, 0);
+  const fixedUsed = (ids) => ids.filter((id) => !FILLERS.has(id)).reduce((a, id) => a + ING[id].amt, 0);
+  const fits = (ids, id) => FILLERS.has(id) || fixedUsed([...ids, id]) <= 1 + 1e-6;
 
   function makeLayer(id) {
     const ing = ING[id];
@@ -501,11 +513,10 @@ const builder = (() => {
     $('[data-undo]').disabled = !chosen.length;
     $('[data-empty]').disabled = !chosen.length;
     $('[data-glass-empty]').classList.toggle('is-off', chosen.length > 0);
-    const left = 1 - used(chosen) + 1e-6;
     $$('[data-ing]').forEach((b) => {
       const id = b.dataset.ing, on = set.has(id);
       b.setAttribute('aria-pressed', on);
-      b.disabled = !on && ING[id].amt > left;
+      b.disabled = !on && !fits(chosen, id);
     });
     return { price, name: name || 'Creación de la casa', match: m };
   }
@@ -513,7 +524,7 @@ const builder = (() => {
   function add(id) {
     const ing = ING[id];
     if (chosen.includes(id)) return remove(id);
-    if (ing.amt > 1 - used(chosen) + 1e-6) return;
+    if (!fits(chosen, id)) return;
     chosen.push(id);
     const dur = 1.1;
     if (ing.type === 'ice') addIce();

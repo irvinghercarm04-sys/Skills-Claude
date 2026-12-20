@@ -4,7 +4,7 @@ Landing page de demostración para una cafetería **ficticia** en el Centro Hist
 
 ## Qué incluye
 
-- **Héroe con cafetera animada** (SVG + GSAP): el manómetro sube a 9 bar, los dos chorros caen, el café llena el vaso de vidrio con salpicaduras y ondas, gotean las últimas gotas y sale vapor. «Servir otro» (o tocar la cafetera) retira el vaso y trae uno nuevo. La niebla y el volcán reaccionan al cursor y al scroll.
+- **Héroe con cafetera animada armada por piezas** generadas con IA (cuerpo, maneral y vaso, ver `PROMPTS.md`) más capas SVG animadas con GSAP: el maneral entra girando y se traba, la máquina vibra al extraer, el manómetro sube a 9 bar, los dos chorros caen, el café llena el vaso de vidrio con salpicaduras y ondas, gotean las últimas gotas sale vapor del vaso y una bocanada de la lanceta. «Servir otro» (o tocar la cafetera) retira el vaso y trae uno nuevo. La niebla y el volcán reaccionan al cursor y al scroll.
 - **Arma tu café**: 12 ingredientes (espresso, cold brew, matcha, agua caliente, leche, espuma, tónica, hielo, vainilla, caramelo salado, canela, naranja). Cada líquido se vierte con chorro y salpicaduras; los jarabes se van al fondo, la espuma flota, el hielo cae rebotando y flota, la canela cae espolvoreada, el caramelo escurre por las paredes y la naranja se clava en el borde. Sale vapor si la bebida es caliente y condensación si es fría. Reconoce las 8 bebidas del menú y cobra su precio; si no coincide, calcula «Creación de la casa» y sugiere qué falta. Deshacer, vaciar (el vaso se voltea) y 4 recetas rápidas.
 - **Menú completo en MXN** en pestañas (calientes, frías, panadería y comida) con vista previa ilustrada que sigue al cursor.
 - **Historia corta** con un grano que se tuesta al hacer scroll (de verde a tueste medio, con temperatura).
@@ -19,6 +19,8 @@ tostaduria-bruma/
 ├── index.html          página e ilustraciones SVG
 ├── css/styles.css      estilos
 ├── js/main.js          animaciones, constructor de café, menú, pedido
+├── img/                piezas de la cafetera (WebP, generadas con IA)
+├── PROMPTS.md          prompts de cada pieza
 └── vendor/             GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.18
 ```
 
@@ -37,4 +39,4 @@ python3 -m http.server 8000
 1. **Número de WhatsApp**: pon el número en `data-wa` del `<body>` (formato `52` + 10 dígitos, sin `+`).
 2. **Envío real**: en `js/main.js`, el clic en `[data-send]` abre el aviso (`openDemo`). Cámbialo para abrir `https://wa.me/${número}?text=${encodeURIComponent(waMessage())}`.
 3. **Datos inventados**: dirección (Av. 5 Oriente), historia, descripciones y orígenes del café son de muestra.
-4. **Ilustraciones**: todo es SVG dibujado a mano en el código; se pueden sustituir por fotos reales del negocio.
+4. **Imágenes**: la cafetera del héroe está hecha con piezas generadas con IA (Cloudflare Workers AI); el resto son ilustraciones SVG. Conviene sustituirlas por fotos reales del negocio.

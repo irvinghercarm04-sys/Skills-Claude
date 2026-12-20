@@ -97,7 +97,7 @@ const hero = (() => {
   const fx = makeParticles($('.m-splash', svg), 1100);
   systems.push(fx);
 
-  const TOP = 318, EMPTY = 481, FULL = 394;
+  const TOP = 590, EMPTY = 723, FULL = 634, CX = 510, SX = [474, 547];
   const s = { level: 0, top: TOP, bottom: TOP, flow: 0, bar: 0, t: 0 };
   const surfaceY = () => EMPTY - (EMPTY - FULL) * s.level;
   let busy = false, steamTl, splashAcc = 0;
@@ -105,7 +105,7 @@ const hero = (() => {
   function draw() {
     const y = surfaceY();
     fill.setAttribute('y', y.toFixed(1));
-    const rx = 58 - (y - 372) * 9 / 98;
+    const rx = 55 - (y - FULL) / (EMPTY - FULL) * 10;
     surf.setAttribute('cy', y.toFixed(1));
     surf.setAttribute('rx', Math.max(0, rx).toFixed(1));
     surf.style.opacity = s.level > 0.01 ? 1 : 0;
@@ -115,7 +115,7 @@ const hero = (() => {
       st.setAttribute('y', top.toFixed(1));
       st.setAttribute('height', Math.max(0, bottom - top).toFixed(1));
       st.setAttribute('width', (3 + 3 * s.flow).toFixed(2));
-      st.setAttribute('x', ((i ? 219 : 201) - (3 + 3 * s.flow) / 2).toFixed(1));
+      st.setAttribute('x', (SX[i] - (3 + 3 * s.flow) / 2).toFixed(1));
     });
     needle.setAttribute('transform', `rotate(${-70 + s.bar * 120})`);
     label.textContent = `Extracción ${Math.round(s.t)} s`;
@@ -126,7 +126,7 @@ const hero = (() => {
       splashAcc += dt;
       while (splashAcc > 0.045) {
         splashAcc -= 0.045;
-        const x = Math.random() < 0.5 ? 201 : 219;
+        const x = SX[Math.random() < 0.5 ? 0 : 1];
         fx.spawn({ x, y: y - 1, vx: rand(-90, 90), vy: rand(-240, -110), r: rand(1.2, 3), color: Math.random() < 0.4 ? '#D8A26A' : '#7A4527', floor: () => surfaceY() });
       }
     }
@@ -136,7 +136,7 @@ const hero = (() => {
   function crown(y) {
     for (let i = 0; i < 16; i++) {
       const a = (i / 16) * Math.PI;
-      fx.spawn({ x: 210 + Math.cos(a) * 10, y, vx: Math.cos(a) * rand(60, 150), vy: -Math.sin(a) * rand(160, 300), r: rand(1.5, 3.4), color: '#6E3D22', floor: () => surfaceY() });
+      fx.spawn({ x: CX + Math.cos(a) * 14, y, vx: Math.cos(a) * rand(60, 150), vy: -Math.sin(a) * rand(160, 300), r: rand(1.5, 3.4), color: '#6E3D22', floor: () => surfaceY() });
     }
   }
   function ripples() {
@@ -166,32 +166,52 @@ const hero = (() => {
     }
     let rip;
     const tl = gsap.timeline({ onUpdate: draw, onComplete() { busy = false; btn.disabled = false; $('[data-brew-label]').textContent = 'Servir otro'; } });
+    const handle = $('.m-handle', svg), body = $('.m-body', svg);
+    let shake;
     if (fresh) {
       tl.to(steam, { opacity: 0, duration: 0.3 })
-        .to(cup, { x: 260, rotation: 8, transformOrigin: '50% 100%', duration: 0.55, ease: 'power3.in' })
+        .to(cup, { x: 420, rotation: 10, transformOrigin: '50% 100%', duration: 0.55, ease: 'power3.in' })
+        .to(handle, { rotation: -38, svgOrigin: '478 535', duration: 0.45, ease: 'power2.inOut' }, '<')
         .add(() => { steamTl?.kill(); s.level = 0; s.t = 0; s.top = s.bottom = TOP; draw(); })
-        .set(cup, { x: -280, rotation: -8 })
+        .set(cup, { x: -420, rotation: -10 })
         .to(cup, { x: 0, rotation: 0, duration: 0.8, ease: 'back.out(1.4)' });
+    } else {
+      tl.set(handle, { rotation: -38, svgOrigin: '478 535' });
     }
-    tl.to(light, { attr: { fill: '#E8613C' }, duration: 0.2 })
+    /* el maneral entra girando y se traba con un pequeño rebote */
+    tl.to(handle, { rotation: 4, svgOrigin: '478 535', duration: 0.5, ease: 'power3.in' })
+      .to(handle, { rotation: 0, svgOrigin: '478 535', duration: 0.35, ease: 'back.out(3)' })
+      .to(body, { y: 2, duration: 0.06, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '<')
+      .to(light, { attr: { fill: '#FF6B3D' }, duration: 0.2 })
       .to(s, { bar: 1, duration: 0.9, ease: 'elastic.out(1, 0.5)' }, '<')
+      .add(() => { shake = gsap.to(body, { x: 0.8, duration: 0.05, repeat: -1, yoyo: true, ease: 'none' }); })
       .set(s, { flow: 1, top: TOP, bottom: TOP })
-      .to(s, { bottom: EMPTY, duration: 0.32, ease: 'power2.in' })
+      .to(s, { bottom: EMPTY, duration: 0.3, ease: 'power2.in' })
       .add(() => { crown(surfaceY()); rip = ripples(); })
       .to(s, { level: 1, duration: 4.2, ease: 'power1.inOut' })
       .to(s, { t: 27, duration: 4.2, ease: 'none' }, '<')
       .to(s, { flow: 0.35, duration: 1, ease: 'power1.in' }, '-=1')
       .to(s, { top: () => surfaceY(), duration: 0.28, ease: 'power2.in' })
-      .add(() => { rip?.kill(); gsap.set(ripple, { opacity: 0 }); s.flow = 0; startSteam(); drip(); })
+      .add(() => { rip?.kill(); shake?.kill(); gsap.to(body, { x: 0, duration: 0.2 }); gsap.set(ripple, { opacity: 0 }); s.flow = 0; startSteam(); drip(); puff(); })
       .to(s, { bar: 0, duration: 0.9, ease: 'power2.out' })
       .to(light, { attr: { fill: '#5A6470' }, duration: 0.3 }, '<');
   }
+  /* bocanada de vapor en la lanceta */
+  function puff() {
+    const g = $('.m-wand-puff', svg);
+    for (let i = 0; i < 7; i++) {
+      const c = svgEl('circle', { cx: 778, cy: 650, r: 6, fill: '#fff', opacity: 0 }, g);
+      gsap.timeline({ delay: 0.4 + i * 0.07, onComplete: () => c.remove() })
+        .to(c, { opacity: 0.55, duration: 0.15 })
+        .to(c, { attr: { cx: 778 + rand(-30, 30), cy: 650 - rand(60, 130), r: rand(14, 26) }, opacity: 0, duration: rand(1.2, 1.8), ease: 'power1.out' }, 0.05);
+    }
+  }
   function drip() {
     [0, 0.5].forEach((d, i) => {
-      const c = svgEl('ellipse', { cx: i ? 219 : 201, cy: 322, rx: 2.4, ry: 3.4, fill: '#6E3D22' }, $('.m-splash', svg));
-      gsap.fromTo(c, { attr: { cy: 320 } }, { attr: { cy: surfaceY() }, duration: 0.45, delay: 0.3 + d, ease: 'power2.in', onComplete() {
+      const c = svgEl('ellipse', { cx: SX[i], cy: TOP, rx: 2.4, ry: 3.4, fill: '#6E3D22' }, $('.m-splash', svg));
+      gsap.fromTo(c, { attr: { cy: TOP } }, { attr: { cy: surfaceY() }, duration: 0.45, delay: 0.3 + d, ease: 'power2.in', onComplete() {
         c.remove();
-        fx.spawn({ x: i ? 219 : 201, y: surfaceY() - 1, vx: 0, vy: -120, r: 1.8, color: '#7A4527', floor: () => surfaceY() });
+        fx.spawn({ x: SX[i], y: surfaceY() - 1, vx: 0, vy: -120, r: 1.8, color: '#7A4527', floor: () => surfaceY() });
       } });
     });
   }

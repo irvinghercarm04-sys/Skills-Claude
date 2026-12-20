@@ -196,60 +196,39 @@
         </div>
 
         <div class="hero__stage" data-hero-stage>
-          <svg class="machine" viewBox="0 0 420 540" role="img" aria-labelledby="mach-t">
-            <title id="mach-t">Cafetera de espresso sirviendo café en un vaso de vidrio</title>
+          <svg class="machine" viewBox="200 175 650 790" role="img" aria-labelledby="mach-t">
+            <title id="mach-t">Cafetera de espresso roja sirviendo café en un vaso de vidrio</title>
             <defs>
-              <linearGradient id="m-body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9CFD4"/><stop offset=".18" stop-color="#F4F6F7"/><stop offset=".5" stop-color="#D4DADF"/><stop offset=".85" stop-color="#9EA7AF"/><stop offset="1" stop-color="#C1C8CE"/></linearGradient>
-              <linearGradient id="m-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8613C"/><stop offset="1" stop-color="#C94A28"/></linearGradient>
-              <linearGradient id="m-coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A4E"/><stop offset=".12" stop-color="#7A4527"/><stop offset="1" stop-color="#3A2014"/></linearGradient>
-              <linearGradient id="m-stream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A321C"/><stop offset=".5" stop-color="#9C6036"/><stop offset="1" stop-color="#5A321C"/></linearGradient>
-              <clipPath id="m-cupclip"><path d="M152 372h116l-9 98a12 12 0 0 1-12 11h-74a12 12 0 0 1-12-11Z"/></clipPath>
+              <linearGradient id="m-coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A4E"/><stop offset=".1" stop-color="#7A4527"/><stop offset="1" stop-color="#2E180D"/></linearGradient>
+              <linearGradient id="m-stream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A321C"/><stop offset=".5" stop-color="#A8693B"/><stop offset="1" stop-color="#5A321C"/></linearGradient>
+              <radialGradient id="m-floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              <clipPath id="m-cupclip"><path transform="translate(449.5 609.7) scale(0.27)" d="M20 24C12 200 14 330 50 398Q72 424 222 424Q372 424 396 398C428 330 432 200 426 24Z"/></clipPath>
             </defs>
-            <!-- cuerpo -->
-            <rect x="40" y="30" width="340" height="232" rx="26" fill="url(#m-body)"/>
-            <rect x="60" y="48" width="300" height="150" rx="16" fill="url(#m-face)"/>
-            <text x="210" y="96" text-anchor="middle" class="m-brand">BRUMA</text>
-            <!-- manómetro -->
-            <g transform="translate(118 140)">
-              <circle r="30" fill="#F6F1E8" stroke="#2B1A12" stroke-width="4"/>
-              <path d="M-20 10a22 22 0 0 1 40 0" stroke="#E8613C" stroke-width="4" fill="none"/>
-              <line class="m-needle" x1="0" y1="0" x2="0" y2="-22" stroke="#2B1A12" stroke-width="3" stroke-linecap="round"/>
-              <circle r="4" fill="#2B1A12"/>
+            <ellipse cx="512" cy="928" rx="330" ry="34" fill="url(#m-floor)"/>
+            <g class="m-body">
+              <image href="img/cafetera-cuerpo.webp" x="0" y="0" width="1024" height="1024"/>
+              <g transform="translate(508.5 305)">
+                <circle r="35" fill="#151515"/>
+                <line class="m-needle" x1="0" y1="8" x2="0" y2="-29" stroke="#F0472B" stroke-width="3.5" stroke-linecap="round"/>
+                <circle r="5" fill="#D9D9D9" stroke="#8A8A8A" stroke-width="1.5"/>
+              </g>
+              <circle class="m-light" cx="715" cy="364" r="4.5" fill="#5A6470"/>
+              <g class="m-wand-puff"></g>
             </g>
-            <!-- botones -->
-            <g class="m-btns">
-              <circle cx="250" cy="140" r="13" fill="#2B1A12"/><circle class="m-light" cx="250" cy="140" r="6" fill="#5A6470"/>
-              <circle cx="292" cy="140" r="13" fill="#2B1A12"/><circle cx="292" cy="140" r="6" fill="#5A6470"/>
-            </g>
-            <!-- vaporizador -->
-            <path d="M356 210v120c0 10-6 16-14 18" stroke="#9EA7AF" stroke-width="9" fill="none" stroke-linecap="round"/>
-            <!-- grupo y portafiltro -->
-            <rect x="160" y="262" width="100" height="24" rx="6" fill="#8D969E"/>
-            <path d="M150 286h120l-8 22H158Z" fill="#59626B"/>
-            <rect class="m-handle" x="30" y="290" width="130" height="16" rx="8" fill="#2B1A12"/>
-            <rect x="196" y="306" width="10" height="14" rx="3" fill="#59626B"/><rect x="214" y="306" width="10" height="14" rx="3" fill="#59626B"/>
-            <!-- chorros -->
-            <rect class="m-stream s1" x="198" y="318" width="6" height="0" rx="3" fill="url(#m-stream)"/>
-            <rect class="m-stream s2" x="216" y="318" width="6" height="0" rx="3" fill="url(#m-stream)"/>
-            <!-- base y charola -->
-            <rect x="40" y="262" width="22" height="226" rx="8" fill="#B2BAC1"/>
-            <rect x="358" y="262" width="22" height="226" rx="8" fill="#B2BAC1"/>
-            <rect x="28" y="484" width="364" height="30" rx="10" fill="#59626B"/>
-            <rect x="70" y="480" width="280" height="8" rx="4" fill="#3E464E"/>
-            <!-- vaso de vidrio -->
+            <g class="m-handle"><image href="img/cafetera-maneral.webp" x="278" y="521.6" width="200" height="66"/></g>
+            <rect class="m-stream s1" x="471" y="588" width="6" height="0" rx="3" fill="url(#m-stream)"/>
+            <rect class="m-stream s2" x="544" y="588" width="6" height="0" rx="3" fill="url(#m-stream)"/>
             <g class="m-cup">
               <g clip-path="url(#m-cupclip)">
-                <rect class="m-fill" x="140" y="482" width="140" height="120" fill="url(#m-coffee)"/>
-                <ellipse class="m-surface" cx="210" cy="482" rx="62" ry="6" fill="#D8A26A"/>
-                <ellipse class="m-ripple" cx="210" cy="482" rx="8" ry="2" fill="none" stroke="#F3D3A6" stroke-width="2" opacity="0"/>
+                <rect class="m-fill" x="440" y="726" width="140" height="120" fill="url(#m-coffee)"/>
+                <ellipse class="m-surface" cx="510" cy="726" rx="54" ry="4.5" fill="#D8A26A"/>
+                <ellipse class="m-ripple" cx="510" cy="726" rx="8" ry="2" fill="none" stroke="#F3D3A6" stroke-width="2" opacity="0"/>
               </g>
-              <path d="M152 372h116l-9 98a12 12 0 0 1-12 11h-74a12 12 0 0 1-12-11Z" fill="url(#g-glass)" stroke="rgba(255,255,255,.7)" stroke-width="3"/>
-              <path d="M268 392c26 2 26 52-4 54" stroke="rgba(255,255,255,.7)" stroke-width="6" fill="none"/>
-              <path d="M164 384l-4 70" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+              <image href="img/cafetera-vaso.webp" x="449.5" y="609.7" width="162.0" height="132.3"/>
             </g>
             <g class="m-splash"></g>
             <g class="m-steam" opacity="0">
-              <path d="M188 360c-14-20 14-30 0-56" /><path d="M214 356c-14-22 14-32 0-60" /><path d="M240 360c-14-20 14-30 0-54" />
+              <path d="M488 610c-14-20 14-30 0-56"/><path d="M512 606c-14-22 14-32 0-60"/><path d="M536 610c-14-20 14-30 0-54"/>
             </g>
           </svg>
           <div class="hero__controls">
@@ -467,7 +446,7 @@
       <p class="footer__word" aria-hidden="true">Tostaduría <em>Bruma</em></p>
       <div class="footer__row">
         <p>Café de especialidad · Centro Histórico, Puebla · Lunes a viernes 7:30–21:00 · Sábado y domingo 8:30–21:30</p>
-        <p>Sitio de demostración de un negocio ficticio. Ilustraciones hechas en SVG.</p>
+        <p>Sitio de demostración de un negocio ficticio. Ilustraciones en SVG; cafetera armada con piezas generadas con IA.</p>
       </div>
     </div>
   </footer>

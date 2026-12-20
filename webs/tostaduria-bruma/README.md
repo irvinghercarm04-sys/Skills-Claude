@@ -40,3 +40,14 @@ python3 -m http.server 8000
 2. **Envío real**: en `js/main.js`, el clic en `[data-send]` abre el aviso (`openDemo`). Cámbialo para abrir `https://wa.me/${número}?text=${encodeURIComponent(waMessage())}`.
 3. **Datos inventados**: dirección (Av. 5 Oriente), historia, descripciones y orígenes del café son de muestra.
 4. **Imágenes**: la cafetera del héroe está hecha con piezas generadas con IA (Cloudflare Workers AI); el resto son ilustraciones SVG. Conviene sustituirlas por fotos reales del negocio.
+
+## En vivo (portafolio de Cosmic Studio MX)
+
+https://cosmicstudiomx.com/portafolio/tostaduria-bruma/
+
+La copia del portafolio es esta misma carpeta con cuatro cambios, porque la web de Cosmic Studio no deja cargar recursos de otros dominios:
+
+- Fuentes Young Serif y Outfit guardadas en `fonts/` (en vez de Google Fonts).
+- `noindex` y `canonical` en el `<head>`, para que Google no la muestre como un negocio real.
+- Botón fijo «Proyecto demo hecho por Cosmic Studio MX» que regresa a `/#portafolio` (se oculta mientras se arma el café en el celular).
+- Sin el script de vista previa de Claude.
